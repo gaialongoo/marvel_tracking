@@ -49,6 +49,20 @@ export function localToday(now = new Date()) {
 export const isSoon = (d: Pick<Title, "out">) => !!d.out && d.out > localToday();
 
 /**
+ * Data di uscita corta per le righe del catalogo: "18/12/2026",
+ * "03/2027" (solo il mese) o "2027" (solo l'anno). Il mese va in lettere
+ * corte ("mar 2027") così non sembra un giorno.
+ */
+export function fmtOutShort(date: string, approx: "m" | "y" | undefined, lang: Lang) {
+  if (approx === "y") return date.slice(0, 4);
+  const loc = lang === "it" ? "it-IT" : "en-GB";
+  const d = new Date(date + "T00:00:00");
+  return approx === "m"
+    ? d.toLocaleDateString(loc, { month: "short", year: "numeric" })
+    : d.toLocaleDateString(loc, { day: "2-digit", month: "2-digit", year: "numeric" });
+}
+
+/**
  * Data di uscita leggibile, con la precisione che si conosce:
  * "18 dicembre 2026", "marzo 2027" (solo il mese) o "2027" (solo l'anno)
  */

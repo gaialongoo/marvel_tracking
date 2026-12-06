@@ -803,7 +803,9 @@ main{display:block}
 /* Novità («Nuovo») e lista "da vedere" */
 /* etichetta «Nuovo»: come "aggiunto" ma azzurra */
 /* Titoli annunciati ("In arrivo"): etichetta tratteggiata e cerchio vuoto al posto del pulsante "visto" */
-.added.soon{color:var(--muted);border-style:dashed;border-color:var(--off)}
+.row .t .added.soon,.added.soon{color:var(--muted);border-style:dashed;border-color:var(--off)}
+.row .t small.soon-meta{display:flex;align-items:center;gap:8px;white-space:nowrap;overflow:hidden}
+.row .t small.soon-meta .added{margin:0;flex:none}
 .soon-dot{width:26px;height:26px;border-radius:50%;border:1.5px dashed var(--off);opacity:.6}
 .soon-fact{padding:0 6px;border:1px dashed var(--off);border-radius:3px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;font-size:10px}
 /* Riedizione: data sotto il titolo del blocco, sottotitoli dentro la scheda */

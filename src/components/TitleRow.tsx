@@ -6,7 +6,7 @@ import { useT } from "../i18n";
 import { go } from "../router";
 import { useStore } from "../store";
 import type { Title } from "../types";
-import { fmtOut, isNew, isSoon } from "../utils";
+import { fmtOutShort, isNew, isSoon } from "../utils";
 import { GemsRow } from "./Gem";
 import { IconBookmark } from "./Icons";
 import { SeenButton } from "./SeenButton";
@@ -30,12 +30,16 @@ export function TitleRow({ d, n, added = false }: { d: Title; n?: number; added?
           {added && <span className="added" title={t("addedNote")}>{t("added")}</span>}
           {/* «Nuovo»: uscito da poco · segnalibro: è nella lista "Da vedere" */}
           {isNew(d.id) && <span className="added new" title={t("newNote")}>{t("newTag")}</span>}
-          {soon && <span className="added soon" title={t("soonNote")}>{t("soonTag")}</span>}
           {data.watch?.[d.id] && !seen && <span className="row-wl" title={t("watchlist")}><IconBookmark on /></span>}
         </b>
-        <small>{soon ? `${fmtOut(d.out as string, d.approx, lang)} · ${t(d.type)}` : meta(d)}</small>
+        {/* Annunciato: etichetta e data corta nella seconda riga, così da telefono
+            non vengono tagliate insieme al titolo */}
+        {soon
+          ? <small className="soon-meta"><span className="added soon" title={t("soonNote")}>{t("soonTag")}</span>{fmtOutShort(d.out as string, d.approx, lang)}</small>
+          : <small>{meta(d)}</small>}
       </div>
-      {soon ? <><span /><span className="soon-dot" aria-hidden="true" /></> : <>
+      {/* "gems" vuoto tiene il posto del voto (e sparisce con lui sugli schermi stretti) */}
+      {soon ? <><span className="gems" /><span className="soon-dot" aria-hidden="true" /></> : <>
         <GemsRow n={data.rating[d.id] || 0} />
         <SeenButton d={d} />
       </>}
