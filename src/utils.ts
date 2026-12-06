@@ -1,6 +1,6 @@
 // Funzioni di supporto - calcoli usati da più componenti
 import { NEW_DAYS, RELEASE_DATES } from "./data/meta";
-import type { SavedData, Title } from "./types";
+import type { Lang, SavedData, Title } from "./types";
 
 /** Minuti -> "2h 05m" */
 export const fmtMin = (m: number) => `${Math.floor(m / 60)}h ${String(m % 60).padStart(2, "0")}m`;
@@ -38,3 +38,24 @@ export function isNew(id: string, now = Date.now()) {
 /** Lista "Da vedere": titoli in lista e non ancora visti, dal più vecchio aggiunto */
 export const watchIds = (data: SavedData) =>
   Object.entries(data.watch ?? {}).filter(([id]) => !data.seen[id]).sort((a, b) => a[1] - b[1]).map(([id]) => id);
+
+/** Data di oggi nel fuso del dispositivo, come "AAAA-MM-GG" */
+export function localToday(now = new Date()) {
+  const p = (n: number) => String(n).padStart(2, "0");
+  return `${now.getFullYear()}-${p(now.getMonth() + 1)}-${p(now.getDate())}`;
+}
+
+/** true se il titolo è annunciato e non ancora uscito ("In arrivo") */
+export const isSoon = (d: Pick<Title, "out">) => !!d.out && d.out > localToday();
+
+/**
+ * Data di uscita leggibile, con la precisione che si conosce:
+ * "18 dicembre 2026", "marzo 2027" (solo il mese) o "2027" (solo l'anno)
+ */
+export function fmtOut(date: string, approx: "m" | "y" | undefined, lang: Lang) {
+  if (approx === "y") return date.slice(0, 4);
+  const opts: Intl.DateTimeFormatOptions = approx === "m"
+    ? { month: "long", year: "numeric" }
+    : { day: "numeric", month: "long", year: "numeric" };
+  return new Date(date + "T00:00:00").toLocaleDateString(lang === "it" ? "it-IT" : "en-GB", opts);
+}

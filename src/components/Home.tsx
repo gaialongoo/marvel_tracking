@@ -15,8 +15,8 @@
 //    avanzata; cliccando si apre il Catalogo su quell'universo
 // Ogni porta ha il colore del suo universo e un grande simbolo in filigrana
 // (disegni SVG nostri, in data/universeArt.ts: li usano anche i badge).
-import { DATA, BY_ID } from "../data/titles";
-import { PATHS, UNIVERSES, UPCOMING } from "../data/meta";
+import { DATA, BY_ID, UPCOMING } from "../data/titles";
+import { PATHS, UNIVERSES } from "../data/meta";
 import { DOOR_COLOR, DOOR_SYMBOL } from "../data/universeArt";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { computeBadges } from "../badges";
@@ -137,7 +137,7 @@ export function Home({ openUni, openWatch }: { openUni: (uni: string) => void; o
             <div className="home-prep">
               <h2 className="home-h2">{t("prep")}</h2>
               <button className="home-next" onClick={() => go({ page: "prep" })}>
-                <small>{up.t}</small>
+                <small>{up.t[lang]}</small>
                 <b className="mono">{up.approx ? "~" : ""}{days} <span>{t("d")}</span></b>
                 {upItems.length > 0 && <small>{t("officialList")} {upDone}/{upItems.length} →</small>}
               </button>

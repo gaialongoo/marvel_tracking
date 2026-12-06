@@ -4,7 +4,7 @@
 // La scheda di un titolo non è nel selettore: si apre solo cliccando un
 // titolo o dalla ricerca.
 import { useEffect, useMemo, useRef, useState } from "react";
-import { DATA } from "../data/titles";
+import { ALL } from "../data/titles";
 import { useT } from "../i18n";
 import { go, type Route } from "../router";
 import { setLang } from "../store";
@@ -58,10 +58,10 @@ function Search() {
   const input = useRef<HTMLInputElement>(null);
   const box = useRef<HTMLDivElement>(null);
 
-  // Risultati (massimo 8)
+  // Risultati (massimo 8), anche tra i titoli annunciati
   const hits = useMemo(() => {
     const n = norm(q.trim());
-    return n ? DATA.filter((d) => norm(`${d.t.it} ${d.t.en} ${d.abbr}`).includes(n)).slice(0, 8) : [];
+    return n ? ALL.filter((d) => norm(`${d.t.it} ${d.t.en} ${d.abbr}`).includes(n)).slice(0, 8) : [];
   }, [q]);
 
   // Scorciatoia "/" e chiusura cliccando fuori

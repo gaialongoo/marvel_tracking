@@ -2,25 +2,33 @@
 // (minima/estesa) e ripasso veloce. Le righe sono gli stessi titoli della
 // Home: segnarli qui li segna ovunque.
 import { useEffect, useState } from "react";
-import { BY_ID } from "../data/titles";
-import { UPCOMING } from "../data/meta";
+import { BY_ID, UPCOMING } from "../data/titles";
 import { useT } from "../i18n";
+import { go } from "../router";
 import { useStore } from "../store";
-import { fmtMin, watchedMin } from "../utils";
+import { fmtMin, fmtOut, watchedMin } from "../utils";
 import { TitleRow } from "./TitleRow";
 
 export function Prep() {
   const { t, lang } = useT();
   const { data } = useStore();
-  const [upId, setUpId] = useState(UPCOMING[0].id);
+  const [upId, setUpId] = useState(UPCOMING[0]?.id);
 
   const u = UPCOMING.find((x) => x.id === upId) ?? UPCOMING[0];
+  // Nessuna uscita annunciata (caso raro: tutte già uscite)
+  if (!u) {
+    return (
+      <div className="page page-enter">
+        <div className="page-head"><h1>{t("prep")}</h1><p>{t("prepSub")}</p></div>
+        <p className="empty">{t("noUpcoming")}</p>
+      </div>
+    );
+  }
   // Solo la lista ufficiale (Disney+); se non esiste ancora si mostra un avviso
   const items = u.list.map((id) => BY_ID[id]).filter(Boolean);
   const done = items.filter((d) => data.seen[d.id]).length;
   const total = items.reduce((a, d) => a + d.min, 0);
   const left = items.reduce((a, d) => a + d.min - watchedMin(d, data), 0); // serie: solo episodi mancanti
-  const dateStr = new Date(u.date + "T00:00:00").toLocaleDateString(lang === "it" ? "it-IT" : "en-GB", { day: "numeric", month: "long", year: "numeric" });
 
   return (
     <div className="page page-enter">
@@ -31,14 +39,17 @@ export function Prep() {
         <div className="release">
           <div>
             <span className="eyebrow">{t("next")}</span>
-            <h2>{u.t}</h2>
-            <div className="mono" style={{ color: "var(--muted)", fontSize: 12 }}>{u.approx ? `${new Date(u.date + "T00:00:00").toLocaleDateString(lang === "it" ? "it-IT" : "en-GB", { month: "long", year: "numeric" })} · ${t("dateApprox")}` : `${dateStr} · ${t("dateNote")}`}</div>
+            <h2>{u.t[lang]}</h2>
+            <div className="mono" style={{ color: "var(--muted)", fontSize: 12 }}>{fmtOut(u.date, u.approx, lang)} · {u.approx ? t("dateApprox") : t("dateNote")}</div>
+            {/* La scheda del titolo annunciato, con i collegamenti */}
+            <button className="link-btn" style={{ marginTop: 8 }} onClick={() => go({ page: "title", id: u.id })}>{t("openCard")} →</button>
           </div>
-          <Countdown date={u.date} />
+          {/* Con il solo anno un conto alla rovescia non avrebbe senso */}
+          {u.approx !== "y" && <Countdown date={u.date} />}
         </div>
         <div className="upcoming">
           {UPCOMING.map((x) => (
-            <button key={x.id} className={x.id === u.id ? "on" : ""} onClick={() => setUpId(x.id)}>{x.t}<small>{x.approx ? x.date.slice(0, 7) : x.date}</small></button>
+            <button key={x.id} className={x.id === u.id ? "on" : ""} onClick={() => setUpId(x.id)}>{x.t[lang]}<small>{fmtOut(x.date, x.approx, lang)}</small></button>
           ))}
         </div>
       </div>

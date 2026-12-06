@@ -43,6 +43,8 @@ export interface Title {
   pc: number;            // numero di scene post-credits
   officialUrl?: string;  // pagina ufficiale (marvel.com / Disney+)
   unverified: Field[];   // campi non ancora confermati da una fonte ufficiale (vuoto = tutto verificato)
+  out?: string;          // titoli annunciati: data di uscita (AAAA-MM-GG); finché non arriva il titolo è "In arrivo"
+  approx?: "m" | "y";    // data non esatta: "m" = si sa solo il mese, "y" = solo l'anno
 }
 
 /** Ordini di visione del Catalogo */

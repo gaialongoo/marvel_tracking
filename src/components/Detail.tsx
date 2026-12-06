@@ -11,7 +11,7 @@ import { useT } from "../i18n";
 import { go, goBack } from "../router";
 import { rate, setSeen, toggleEp, toggleSeen, toggleWatch, useStore } from "../store";
 import type { Link, Title } from "../types";
-import { epsSeen, hasEps, isNew } from "../utils";
+import { epsSeen, fmtOut, hasEps, isNew, isSoon } from "../utils";
 import { ConnectionMap } from "./ConnectionMap";
 import { Gem } from "./Gem";
 import { IconBookmark, IconCheckText, IconExternal, IconLock } from "./Icons";
@@ -42,10 +42,12 @@ export function Detail({ id }: { id: string }) {
 
       <div className="detail-grid" style={{ marginTop: 26 }}>
         <div>
-          <Rating d={d} />
-          {hasEps(d) && <Episodes d={d} />}
+          {/* Annunciato: niente voto, episodi e scene finché non esce */}
+          {!isSoon(d) && <Rating d={d} />}
+          {!isSoon(d) && hasEps(d) && <Episodes d={d} />}
           <Texts d={d} />
-          <PostCredits d={d} />
+          {!isSoon(d) && <PostCredits d={d} />}
+          <ReRelease d={d} />
         </div>
         <div>
           <div className="block">
@@ -73,6 +75,7 @@ function Head({ d, ctx }: { d: Title; ctx: string }) {
   const { data } = useStore();
   const seen = !!data.seen[d.id];
   const inList = !!data.watch?.[d.id];
+  const soon = isSoon(d);
   return (
     <div className="d-head">
       <Thumb d={d} large />
@@ -82,21 +85,28 @@ function Head({ d, ctx }: { d: Title; ctx: string }) {
         {/* Titolo originale sotto quello italiano, se diverso */}
         {lang === "it" && d.t.en !== d.t.it && <div className="orig">{d.t.en}</div>}
         <div className="facts">
-          <span>{t("year")} <b>{d.y}</b></span>
-          <span>{t("duration")} <b>{hasEps(d) ? `${d.eps} ${t("eps")}` : `${d.min} ${t("min")}`}</b></span>
+          {/* Annunciato: la data di uscita al posto di anno e durata */}
+          {d.out && soon
+            ? <span>{t("releaseDate")} <b>{fmtOut(d.out, d.approx, lang)}</b></span>
+            : <span>{t("year")} <b>{d.y}</b></span>}
+          {/* durata 0 = non ancora nota (titoli appena usciti dagli annunciati) */}
+          {!soon && (hasEps(d) || d.min > 0) && <span>{t("duration")} <b>{hasEps(d) ? `${d.eps} ${t("eps")}` : `${d.min} ${t("min")}`}</b></span>}
           <span><b>{t(d.type)}</b></span>
           {isNew(d.id) && <span className="new-fact">{t("newTag")}</span>}
+          {soon && <span className="soon-fact">{t("soonTag")}</span>}
           {/* Campi non ancora confermati da una fonte ufficiale */}
-          {d.unverified.length > 0 && (
+          {!soon && d.unverified.length > 0 && (
             <span style={{ color: "var(--red)" }} title={t("sample")}>
               {t("sample")}: {d.unverified.map((f) => t(`f_${f}` as const)).join(", ")}
             </span>
           )}
         </div>
         <div className="actions">
-          <button className={`btn ${seen ? "done" : "primary"}`} onClick={() => toggleSeen(d.id)}>
-            <IconCheckText /> {seen ? t("isSeen") : t("markSeen")}
-          </button>
+          {!soon && (
+            <button className={`btn ${seen ? "done" : "primary"}`} onClick={() => toggleSeen(d.id)}>
+              <IconCheckText /> {seen ? t("isSeen") : t("markSeen")}
+            </button>
+          )}
           {/* Lista "Da vedere": solo per i titoli non ancora visti */}
           {!seen && (
             <button className={`btn${inList ? " in-list" : ""}`} aria-pressed={inList} onClick={() => toggleWatch(d.id)}>
@@ -226,6 +236,35 @@ function PostCredits({ d }: { d: Title }) {
           );
         }) : <div className="empty">{t("noPc")}</div>}
       </div>
+    </div>
+  );
+}
+
+// Riedizione al cinema con scene nuove (es. Avengers: Endgame Encore):
+// scene dopo i titoli aggiunte e cambiamenti nel film, tutti come spoiler
+function ReRelease({ d }: { d: Title }) {
+  const { t, lang } = useT();
+  const re = TEXTS[d.id]?.re;
+  if (!re) return null;
+  const Item = ({ n, txt }: { n: number; txt: string }) => (
+    <div className="pc-item">
+      <span className="n">{n}</span>
+      <div className="pc-body"><Spoiler><p>{txt}</p></Spoiler></div>
+    </div>
+  );
+  return (
+    <div className="block">
+      <span className="eyebrow">{t("reRelease")} · {re.t[lang]}</span>
+      <div className="re-meta mono">{fmtOut(re.date, undefined, lang)} · {re.note[lang]}</div>
+      <div className="card">
+        <div className="re-h">{t("reScenes")} · {re.pc.length}</div>
+        {re.pc.map((x, i) => <Item key={i} n={i + 1} txt={x[lang]} />)}
+        {re.changes && re.changes.length > 0 && <>
+          <div className="re-h">{t("reChanges")} · {re.changes.length}</div>
+          {re.changes.map((x, i) => <Item key={i} n={i + 1} txt={x[lang]} />)}
+        </>}
+      </div>
+      <div className="src">{re.src}</div>
     </div>
   );
 }

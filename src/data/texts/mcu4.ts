@@ -330,6 +330,30 @@ export const MCU4: Record<string, TitleTexts> = {
         it: "L'app «Spidey Tracker» di Ned rileva un avvistamento di Spider-Man lontano dalla Terra.",
         en: "Ned's \"Spidey Tracker\" app detects a Spider-Man sighting away from Earth.",
       }],
+    // Riedizione al cinema (04/12/2026): le fonti parlano di 2 scene dopo i
+    // titoli aggiunte; non dicono se la scena originale (sopra) è rimasta.
+    re: {
+      t: { it: "Spider-Man: [Brand New] Brand New Day", en: "Spider-Man: [Brand New] Brand New Day" },
+      date: "2026-12-04",
+      note: { it: "al cinema · versione estesa con scene ripristinate", en: "in theaters · extended cut with restored scenes" },
+      pc: [
+        {
+          it: "Doctor Strange e Wong, nel Sancta Sanctorum, indagano sulle «incursioni» nel Multiverso: Strange capisce che chi le provoca sta catturando gli eroi più potenti, come Bruce Banner e Captain Marvel. Si apre un portale verde che porta via anche loro: è il Dottor Destino.",
+          en: "Doctor Strange and Wong, in the Sanctum Sanctorum, investigate the Multiverse \"incursions\": Strange realizes whoever is causing them is capturing the most powerful heroes, like Bruce Banner and Captain Marvel. A green portal opens and takes them too: it is Doctor Doom.",
+        },
+        {
+          it: "Bill Metzger lascia New York su un SUV nero mentre la radio parla dei segreti del Controllo dei Danni finiti in rete. Guarda il chip inibitore costruito da Peter, quello che spegne i poteri dei mutanti, e poi fissa la camera.",
+          en: "Bill Metzger leaves New York in a black SUV while the radio reports on Damage Control's leaked secrets. He looks at the inhibitor chip Peter built, the one that switches off mutant powers, then stares into the camera.",
+        },
+      ],
+      changes: [
+        {
+          it: "Torna una scena tagliata con Claire Temple (Rosario Dawson), che aiuta Frank Castle a portare Spider-Man in ospedale.",
+          en: "A deleted scene returns with Claire Temple (Rosario Dawson), who helps Frank Castle get Spider-Man into a hospital.",
+        },
+      ],
+      src: "Fonti: CBR e Slashfilm (04/12/2026)",
+    },
   },
 
   punolk: {

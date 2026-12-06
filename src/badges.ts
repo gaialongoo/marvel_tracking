@@ -8,7 +8,7 @@
 // - I badge segreti mostrano "???" finché non conquisti il Bronzo.
 import { AVATARS, AVATAR_BY_KEY } from "./data/avatars";
 import { BADGE_ART, phaseArt } from "./data/badgeArt";
-import { PATHS, UNIVERSES, UPCOMING } from "./data/meta";
+import { PATHS, PREP_LISTS, UNIVERSES } from "./data/meta";
 import { DATA } from "./data/titles";
 import { DOOR_COLOR, DOOR_SYMBOL } from "./data/universeArt";
 import type { I18nText, SavedData, Title } from "./types";
@@ -109,9 +109,10 @@ export function computeBadges(d: SavedData): Badge[] {
     how: { it: "Guarda {n} titoli del tema Avengers (su {tot})", en: "Watch {n} Avengers-theme titles (of {tot})" },
     art: BADGE_ART.shield, tint: "#dfe6ff" }, DATA.filter((t) => t.themes.includes("avengers")));
   // Prossima uscita con una lista ufficiale (oggi Avengers: Doomsday)
-  const up = UPCOMING.find((u) => u.list.length > 0);
+  // (resta anche dopo l'uscita del film, così il badge conquistato non sparisce)
+  const up = PREP_LISTS[0];
   if (up) {
-    complete({ key: "prep", group: "mcu", name: { it: `Pronto per ${up.t.replace(/^Avengers:\s*/, "")}`, en: `Ready for ${up.t.replace(/^Avengers:\s*/, "")}` },
+    complete({ key: "prep", group: "mcu", name: { it: `Pronto per ${up.t.it.replace(/^Avengers:\s*/, "")}`, en: `Ready for ${up.t.en.replace(/^Avengers:\s*/, "")}` },
       how: { it: "Guarda {n} titoli della lista ufficiale (su {tot})", en: "Watch {n} titles from the official list (of {tot})" },
       art: AVATAR_BY_KEY.doom?.svg ?? BADGE_ART.shield, tint: "#d9f0dc" },
       up.list.map((id) => DATA.find((t) => t.id === id)).filter((t): t is Title => !!t));

@@ -6,7 +6,7 @@ import { useT } from "../i18n";
 import { go } from "../router";
 import { useStore } from "../store";
 import type { Title } from "../types";
-import { isNew } from "../utils";
+import { fmtOut, isNew, isSoon } from "../utils";
 import { GemsRow } from "./Gem";
 import { IconBookmark } from "./Icons";
 import { SeenButton } from "./SeenButton";
@@ -18,6 +18,8 @@ export function TitleRow({ d, n, added = false }: { d: Title; n?: number; added?
   const { data } = useStore();
   const meta = useMetaLine();
   const seen = !!data.seen[d.id];
+  // Annunciato: niente voto né "visto" finché non esce, al loro posto la data
+  const soon = isSoon(d);
   return (
     <div className={`row${seen ? " is-seen" : ""}${n === undefined ? " no-n" : ""}`} onClick={() => go({ page: "title", id: d.id })}>
       {n !== undefined && <span className="n">{String(n).padStart(2, "0")}</span>}
@@ -28,12 +30,15 @@ export function TitleRow({ d, n, added = false }: { d: Title; n?: number; added?
           {added && <span className="added" title={t("addedNote")}>{t("added")}</span>}
           {/* «Nuovo»: uscito da poco · segnalibro: è nella lista "Da vedere" */}
           {isNew(d.id) && <span className="added new" title={t("newNote")}>{t("newTag")}</span>}
+          {soon && <span className="added soon" title={t("soonNote")}>{t("soonTag")}</span>}
           {data.watch?.[d.id] && !seen && <span className="row-wl" title={t("watchlist")}><IconBookmark on /></span>}
         </b>
-        <small>{meta(d)}</small>
+        <small>{soon ? `${fmtOut(d.out as string, d.approx, lang)} · ${t(d.type)}` : meta(d)}</small>
       </div>
-      <GemsRow n={data.rating[d.id] || 0} />
-      <SeenButton d={d} />
+      {soon ? <><span /><span className="soon-dot" aria-hidden="true" /></> : <>
+        <GemsRow n={data.rating[d.id] || 0} />
+        <SeenButton d={d} />
+      </>}
     </div>
   );
 }

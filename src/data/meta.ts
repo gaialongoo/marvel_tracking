@@ -64,30 +64,19 @@ export const PATHS: Path[] = [
 ];
 
 /**
- * Prossime uscite con la lista di preparazione ufficiale (id dal catalogo).
- * - Avengers: Doomsday: 18/12/2026 (Disney+ "Marvel Movies in Order").
- *   Lista = riga "Avengers: Doomsday – Inizia il conto alla rovescia" di
- *   Disney+ Italia. Conversioni: il riquadro "Loki" = entrambe le
- *   stagioni; "Avengers: Endgame Extra" (versione Extra) = Avengers: Endgame.
- * - Avengers: Secret Wars: Disney indica solo "dicembre 2027" ->
- *   il giorno è provvisorio (approx = true); nessuna lista ufficiale.
+ * Liste di preparazione ufficiali delle prossime uscite (id dal catalogo).
+ * Le prossime uscite stesse sono i titoli annunciati del catalogo (campo
+ * "out" in titles.ts, vedi UPCOMING lì): qui ci sono solo le liste.
+ * - Avengers: Doomsday: riga "Avengers: Doomsday – Inizia il conto alla
+ *   rovescia" di Disney+ Italia. Conversioni: il riquadro "Loki" = entrambe
+ *   le stagioni; "Avengers: Endgame Extra" (versione Extra) = Avengers: Endgame.
+ * Gli altri annunciati non hanno ancora una lista ufficiale.
  * Nessuna proposta nostra: solo liste ufficiali (scelta dell'utente).
  */
-export interface Upcoming {
-  id: string;
-  t: string;
-  date: string;          // AAAA-MM-GG
-  approx?: boolean;      // true = giorno esatto non ancora annunciato
-  list: string[];        // lista ufficiale (vuota = non ancora pubblicata)
-}
-export const UPCOMING: Upcoming[] = [
+export const PREP_LISTS: { id: string; t: I18nText; list: string[] }[] = [
   {
-    id: "doomsday", t: "Avengers: Doomsday", date: "2026-12-18",
+    id: "doomsday", t: { it: "Avengers: Doomsday", en: "Avengers: Doomsday" },
     list: ["xmen", "x2", "ca", "avg", "iw", "eg", "loki1", "loki2", "shangchi", "nwh"],
-  },
-  {
-    id: "secretwars", t: "Avengers: Secret Wars", date: "2027-12-17", approx: true,
-    list: [],
   },
 ];
 
@@ -111,6 +100,8 @@ export const GEMS: (I18nText & { k: string })[] = [
 // - The Punisher: One Last Kill: Disney+, 12/05/2026 alle 18 ora del Pacifico
 //   -> in Italia è il 13/05 (annuncio su marvel.com)
 export const RELEASE_DATES: Record<string, string> = {
+  // Avengers: Doomsday: 18/12/2026 (Disney+), così dal giorno dell'uscita è «Nuovo»
+  doomsday: "2026-12-18",
   visionquest: "2026-10-14",
   bnd: "2026-07-29",
   punolk: "2026-05-13",

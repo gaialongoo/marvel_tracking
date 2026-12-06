@@ -207,6 +207,35 @@ export const MCU2: Record<string, TitleTexts> = {
       it: "Carol Danvers riporta sulla Terra Tony e Nebula, alla deriva nello spazio. I Vendicatori trovano Thanos, che ha distrutto le Gemme; Thor lo decapita. Cinque anni dopo, Scott Lang esce dal Regno Quantico e propone di usarlo per viaggiare nel tempo. Tony, ora padre di Morgan, risolve il problema e la squadra si divide per recuperare le Gemme nel passato: New York 2012, Asgard 2013, Morag e Vormir 2014, e una base dello S.H.I.E.L.D. nel 1970. Su Vormir Natasha si sacrifica per la Gemma dell'Anima. Hulk usa il nuovo Guanto e riporta in vita gli scomparsi. Ma il Thanos del 2014, avvertito dalla Nebula del passato, arriva con il suo esercito e distrugge la base dei Vendicatori. Nella battaglia finale arrivano tutti gli eroi riportati in vita; Thanos si riprende il Guanto, ma Tony gli sottrae le Gemme e schiocca le dita: Thanos e il suo esercito svaniscono e Tony muore. Dopo il funerale, Thor lascia il trono a Valchiria e parte con i Guardiani; Steve riporta le Gemme nel passato e resta lì a vivere con Peggy, tornando da anziano per affidare lo scudo a Sam.",
       en: "Carol Danvers brings Tony and Nebula, adrift in space, back to Earth. The Avengers find Thanos, who has destroyed the Stones; Thor beheads him. Five years later, Scott Lang escapes the Quantum Realm and suggests using it to travel through time. Tony, now father to Morgan, cracks the problem and the team splits up to retrieve the Stones from the past: New York 2012, Asgard 2013, Morag and Vormir 2014, and a S.H.I.E.L.D. base in 1970. On Vormir Natasha sacrifices herself for the Soul Stone. The Hulk uses a new Gauntlet and brings back the vanished. But 2014 Thanos, alerted by past Nebula, arrives with his army and destroys the Avengers compound. In the final battle every restored hero arrives; Thanos retakes the Gauntlet, but Tony steals the Stones and snaps his fingers: Thanos and his army vanish and Tony dies. After the funeral, Thor leaves the throne to Valkyrie and goes with the Guardians; Steve returns the Stones to the past and stays there to live with Peggy, coming back as an old man to pass the shield to Sam.",
     },
+    // Riedizione al cinema prima di Avengers: Doomsday. Le fonti contano le
+    // aggiunte in modo diverso (CBR: 4 scene dopo i titoli; BGR: 2 scene + 2
+    // cambi al finale): l'utente ha scelto di separarle come BGR.
+    re: {
+      t: { it: "Avengers: Endgame Encore", en: "Avengers: Endgame Encore" },
+      date: "2026-09-25",
+      note: { it: "al cinema · scene nuove che portano ad Avengers: Doomsday", en: "in theaters · new scenes leading into Avengers: Doomsday" },
+      pc: [
+        {
+          it: "Bruce Banner, rinchiuso in una struttura militare, racconta in diretta l'ultimo incidente con Hulk. La voce del Dottor Destino dice di essere venuto a «prenderlo»: Banner si trasforma e restano solo dei segni magici verdi.",
+          en: "Bruce Banner, locked up in a military facility, is live-blogging about his latest Hulk incident. Doctor Doom's voice says he has come to \"collect\" him: Banner transforms and only green magical markings are left behind.",
+        },
+        {
+          it: "Alla TVA, Miss Minutes ripete la missione dell'agenzia; Mobius, Casey e O.B. scoprono che Terra-10005 (l'universo degli X-Men della Fox e di Deadpool) e Terra-1127 stanno per scontrarsi e si lanciano missili a vicenda, mentre in tutto il Multiverso succede lo stesso fino a 3.000 volte.",
+          en: "At the TVA, Miss Minutes recounts the agency's mission; Mobius, Casey and O.B. learn that Earth-10005 (the Fox X-Men and Deadpool universe) and Earth-1127 are about to collide and are firing missiles at each other, while the same is happening up to 3,000 times across the Multiverse.",
+        },
+      ],
+      changes: [
+        {
+          it: "Il ballo di Steve e Peggy viene interrotto: Loki, con la divisa della TVA, bussa alla porta, Steve si nasconde e Loki dice di poter aiutare «tutti e due».",
+          en: "Steve and Peggy's dance is interrupted: Loki, in a TVA uniform, knocks at the door, Steve hides and Loki says he can help \"both of you\".",
+        },
+        {
+          it: "Il rumore del martello di Tony nella grotta, sul nero finale, ora è accompagnato da lampi del Dottor Destino che forgia la sua maschera di metallo.",
+          en: "The sound of Tony's hammer in the cave, over the final black screen, now comes with flashes of Doctor Doom forging his metal mask.",
+        },
+      ],
+      src: "Fonti: CBR (25/09/2026), BGR (24/09/2026)",
+    },
   },
 
   ffh: {

@@ -23,6 +23,8 @@
 // Blocco 2 (in fondo al file): film e animazione fuori MCU presenti su
 // Disney+ Italia. Quelli non su Disney+ arriveranno nei blocchi successivi.
 import type { Field, Link, Title, TitleType } from "../types";
+import { isSoon } from "../utils";
+import { PREP_LISTS } from "./meta";
 
 /** Scorciatoia per un collegamento: L(id, motivo IT, motivo EN) */
 const L = (id: string, it: string, en: string): Link => ({ id, why: { it, en } });
@@ -58,7 +60,7 @@ const UNI_ORDER: Record<string, string[]> = {
   sony: [
     "sm1", "sm2", "sm3", "tasm", "tasm2",
     "madameweb", "venom", "venom2", "morbius", "kraven", "venom3",
-    "spiderverse", "atsv",
+    "spiderverse", "atsv", "beyond",
   ],
   tv: [
     "hulk77", "asm77", "genx", "nickfury98", "agentcarter", "aos", "inhumans", "legion",
@@ -77,6 +79,8 @@ interface Spec {
   ch?: string[]; th?: string[]; b?: Link[]; a?: Link[]; pc?: number;
   ok?: Field[];   // campi confermati da fonte ufficiale
   uni?: string;   // universo (predefinito "mcu")
+  out?: string;   // titoli annunciati: data di uscita (AAAA-MM-GG)
+  approx?: "m" | "y"; // data non esatta: "m" = solo il mese, "y" = solo l'anno
 }
 // Verifiche dalle pagine Disney+ Italia dei singoli titoli (18/11/2026)
 // disneyplus.com/it-it/browse/entity-… -> durata (film/corti/speciali),
@@ -302,6 +306,7 @@ function mk(s: Spec): Title {
     c: s.c, abbr: s.ab, poster: null, chars: s.ch ?? [], themes: s.th ?? [],
     before: s.b ?? [], after: s.a ?? [], pc: s.pc ?? 0,
     unverified: relevant.filter((f) => !ok.has(f)),
+    out: s.out, approx: s.approx,
   };
 }
 
@@ -400,7 +405,7 @@ const MCU: Title[] = [
     a: [L("avg", "Fury e il Tesseract", "Fury and the Tesseract"), L("eg", "Carol torna", "Carol returns"), L("marvels", "Il seguito", "The sequel"), L("si", "Fury e gli Skrull oggi", "Fury and the Skrulls today")] }),
   mk({ id: "eg", type: "film", it: "Avengers: Endgame", en: "Avengers: Endgame", y: 2019, min: 181, ph: 3, c: "#5a3a1c", ab: "EG", ch: ["ironman", "cap", "thor", "hulk", "loki", "strange", "spidey", "gotg", "blackpanther", "blackwidow", "antman", "captainmarvel", "hawkeye", "wanda", "falcon"], th: ["avengers"], ok: FILM,
     b: [L("iw", "Il seguito diretto", "The direct sequel"), L("cm", "Carol Danvers", "Carol Danvers"), L("amw", "Il Regno Quantico", "The Quantum Realm")],
-    a: [L("loki1", "Una variante di Loki fugge", "A Loki variant escapes"), L("wv", "Wanda dopo la battaglia", "Wanda after the battle"), L("fatws", "Lo scudo di Cap", "Cap's shield"), L("ffh", "Il mondo dopo il Blip", "The world after the Blip"), L("eternals", "Il mondo dopo il Blip", "The world after the Blip"), L("hawkeye", "Clint dopo Endgame", "Clint after Endgame"), L("lat", "Thor con i Guardiani", "Thor with the Guardians"), L("shehulk", "Bruce dopo Endgame", "Bruce after Endgame")] }),
+    a: [L("loki1", "Una variante di Loki fugge", "A Loki variant escapes"), L("wv", "Wanda dopo la battaglia", "Wanda after the battle"), L("fatws", "Lo scudo di Cap", "Cap's shield"), L("ffh", "Il mondo dopo il Blip", "The world after the Blip"), L("eternals", "Il mondo dopo il Blip", "The world after the Blip"), L("hawkeye", "Clint dopo Endgame", "Clint after Endgame"), L("lat", "Thor con i Guardiani", "Thor with the Guardians"), L("shehulk", "Bruce dopo Endgame", "Bruce after Endgame"), L("doomsday", "Le scene della riedizione Encore", "The Encore re-release scenes")] }),
   mk({ id: "jj3", type: "serie", it: "Jessica Jones (Stagione 3)", en: "Jessica Jones (Season 3)", y: 2019, min: 650, eps: 13, c: "#4a2a5a", ab: "JJ3", ch: ["jessica"], th: ["defenders"], ok: IT,
     b: [L("jj2", "La stagione 2", "Season 2")] }),
   mk({ id: "ffh", type: "film", it: "Spider-Man: Far From Home", en: "Spider-Man: Far From Home", y: 2019, min: 129, ph: 3, c: "#8a1c2a", ab: "FFH", ch: ["spidey"], pc: 2, ok: IT,
@@ -439,7 +444,7 @@ const MCU: Title[] = [
     b: [L("eg", "Bruce dopo Endgame", "Bruce after Endgame")], a: [L("ddba1", "Matt Murdock", "Matt Murdock")] }),
   mk({ id: "wbn", type: "special", it: "Licantropus", en: "Werewolf by Night", y: 2022, min: 53, ph: 4, c: "#3a3a3a", ab: "WBN", ok: IT }),
   mk({ id: "wf", type: "film", it: "Black Panther: Wakanda Forever", en: "Black Panther: Wakanda Forever", y: 2022, min: 161, ph: 4, c: "#3a2a5e", ab: "WF", ch: ["blackpanther"], pc: 1, ok: FILM,
-    b: [L("bp", "Il primo Black Panther", "The first Black Panther")], a: [L("ironheart", "Riri Williams", "Riri Williams")] }),
+    b: [L("bp", "Il primo Black Panther", "The first Black Panther")], a: [L("ironheart", "Riri Williams", "Riri Williams"), L("bp3", "Il terzo Black Panther", "The third Black Panther")] }),
   mk({ id: "holiday", type: "special", it: "Marvel Studios presenta: Guardiani della Galassia Holiday Special", en: "The Guardians of the Galaxy Holiday Special", y: 2022, min: 44, ph: 4, c: "#2a5a3a", ab: "GHS", ch: ["gotg"], ok: IT,
     b: [L("gotg2", "I Guardiani", "The Guardians")], a: [L("gotg3", "Il terzo film", "The third film")] }),
 
@@ -471,26 +476,59 @@ const MCU: Title[] = [
   mk({ id: "bnw", type: "film", it: "Captain America: Brave New World", en: "Captain America: Brave New World", y: 2025, min: 118, ph: 5, c: "#24406b", ab: "BNW", ch: ["falcon", "cap"], pc: 1, ok: FILM,
     b: [L("fatws", "Sam prende lo scudo", "Sam takes the shield")], a: [L("thunderbolts", "Il governo e Valentina", "The government and Valentina")] }),
   mk({ id: "thunderbolts", type: "film", it: "Thunderbolts*", en: "Thunderbolts*", y: 2025, min: 127, ph: 5, c: "#3a3a2a", ab: "TB*", ch: ["blackwidow"], pc: 2, ok: FILM,
-    b: [L("bw", "Yelena", "Yelena"), L("fatws", "John Walker", "John Walker"), L("bnw", "Valentina", "Valentina")] }),
+    b: [L("bw", "Yelena", "Yelena"), L("fatws", "John Walker", "John Walker"), L("bnw", "Valentina", "Valentina")], a: [L("doomsday", "I Nuovi Vendicatori", "The New Avengers")] }),
   mk({ id: "ironheart", type: "serie", it: "Ironheart", en: "Ironheart", y: 2025, min: 280, eps: 6, ph: 5, c: "#7a2a1a", ab: "IH", ok: IT,
     b: [L("wf", "Il debutto di Riri", "Riri's debut")] }),
   mk({ id: "eow", type: "anim", it: "Eyes of Wakanda", en: "Eyes of Wakanda", y: 2025, min: 120, eps: 4, ph: 6, c: "#4a2a6b", ab: "EOW", ch: ["blackpanther"], ok: IT,
     a: [L("bp", "Il Wakanda di T'Challa", "T'Challa's Wakanda")] }),
   mk({ id: "zombies", type: "anim", it: "Marvel Zombies", en: "Marvel Zombies", y: 2025, min: 160, eps: 4, ph: 6, c: "#3a4a2a", ab: "MZ", th: ["multi"], ok: IT,
-    b: [L("whatif1", "Nasce dall'episodio zombie", "Spun off from the zombie episode")] }),
+    b: [L("whatif1", "Nasce dall'episodio zombie", "Spun off from the zombie episode")], a: [L("zombiesws", "Il seguito", "The follow-up")] }),
 
   // Fase 6
-  mk({ id: "ff", type: "film", it: "I Fantastici 4: Gli Inizi", en: "The Fantastic Four: First Steps", y: 2025, min: 115, ph: 6, c: "#1f4a7a", ab: "FF", ch: ["fantastic4"], pc: 2, ok: FILM }),
+  mk({ id: "ff", type: "film", it: "I Fantastici 4: Gli Inizi", en: "The Fantastic Four: First Steps", y: 2025, min: 115, ph: 6, c: "#1f4a7a", ab: "FF", ch: ["fantastic4"], pc: 2, ok: FILM,
+    a: [L("doomsday", "Il Dottor Destino", "Doctor Doom")] }),
   mk({ id: "wonderman", type: "serie", it: "Wonder Man", en: "Wonder Man", y: 2026, min: 260, eps: 8, ph: 6, c: "#6b4a1a", ab: "WM", ok: ["y", "eps"],
     b: [L("os-king", "Trevor Slattery in prigione", "Trevor Slattery in prison"), L("shangchi", "Trevor Slattery a Ta Lo", "Trevor Slattery in Ta Lo")] }),
   mk({ id: "ddba2", type: "serie", it: "Daredevil: Rinascita (Stagione 2)", en: "Daredevil: Born Again (Season 2)", y: 2026, min: 400, eps: 8, ph: 6, c: "#6b1414", ab: "DBA2", ch: ["daredevil", "punisher"], th: ["defenders"], ok: IT,
-    b: [L("ddba1", "La stagione 1", "Season 1")], a: [L("punolk", "Frank Castle", "Frank Castle")] }),
+    b: [L("ddba1", "La stagione 1", "Season 1")], a: [L("punolk", "Frank Castle", "Frank Castle"), L("ddba3", "L'ultima stagione", "The final season")] }),
   mk({ id: "bnd", type: "film", it: "Spider-Man: Brand New Day", en: "Spider-Man: Brand New Day", y: 2026, min: 130, ph: 6, c: "#8a1c2a", ab: "BND", ch: ["spidey"], ok: ["y"],
-    b: [L("nwh", "Peter dopo No Way Home", "Peter after No Way Home")] }),
+    b: [L("nwh", "Peter dopo No Way Home", "Peter after No Way Home")],
+    a: [L("doomsday", "Strange e Wong (scena della riedizione)", "Strange and Wong (re-release scene)"), L("xmen28", "Jean Grey e il chip inibitore", "Jean Grey and the inhibitor chip")] }),
   mk({ id: "punolk", type: "special", it: "The Punisher: One Last Kill", en: "The Punisher: One Last Kill", y: 2026, min: 50, ph: 6, c: "#2a2a2a", ab: "POK", ch: ["punisher"], th: ["defenders"], ok: IT,
     b: [L("ddba2", "Frank in Rinascita", "Frank in Born Again"), L("pun2", "The Punisher su Netflix", "The Punisher on Netflix")] }),
   mk({ id: "visionquest", type: "serie", it: "VisionQuest", en: "VisionQuest", y: 2026, min: 360, eps: 8, ph: 6, c: "#6b5a1a", ab: "VQ", ch: ["wanda"], ok: ["it", "y", "eps"],
-    b: [L("wv", "Visione", "Vision"), L("agatha", "Dopo Agatha", "After Agatha")] }),
+    b: [L("wv", "Visione", "Vision"), L("agatha", "Dopo Agatha", "After Agatha")], a: [L("doomsday", "Destino risveglia Wanda", "Doom awakens Wanda")] }),
+
+  // Annunciati (raccolti il 06/12/2026): "In arrivo" finché non arriva la data
+  // "out". Durata, scene dopo i titoli e titolo italiano non si conoscono
+  // ancora (min: 0 = non mostrata). Fonti: Disney+ "Marvel Movies in Order"
+  // (Doomsday), Variety / Hollywood Reporter / Slashfilm (date annunciate da
+  // Disney e Marvel Studios al D23 2026 e al Comic-Con 2026).
+  // Fase solo dove è ufficiale (Doomsday e Secret Wars chiudono la Fase 6).
+  mk({ id: "doomsday", type: "film", it: "Avengers: Doomsday", en: "Avengers: Doomsday", y: 2026, min: 0, ph: 6, c: "#2f4a2a", ab: "DOOM",
+    ch: ["thor", "falcon", "loki", "antman", "shangchi", "blackpanther", "blackwidow", "fantastic4", "wolverine"], th: ["avengers", "multi"],
+    out: "2026-12-18", ok: ["y", "phase"],
+    b: [L("eg", "Le scene della riedizione Encore", "The Encore re-release scenes"), L("bnd", "Strange e Wong (scena della riedizione)", "Strange and Wong (re-release scene)"),
+      L("visionquest", "Destino risveglia Wanda", "Doom awakens Wanda"), L("ff", "Il Dottor Destino", "Doctor Doom"), L("thunderbolts", "I Nuovi Vendicatori", "The New Avengers"), L("loki2", "La TVA e il Multiverso", "The TVA and the Multiverse")],
+    a: [L("secretwars", "Il seguito diretto", "The direct sequel")] }),
+  mk({ id: "ddba3", type: "serie", it: "Daredevil: Rinascita (Stagione 3)", en: "Daredevil: Born Again (Season 3)", y: 2027, min: 0, c: "#6b1414", ab: "DBA3",
+    ch: ["daredevil", "punisher"], th: ["defenders"], out: "2027-03-01", approx: "m",
+    b: [L("ddba2", "La stagione 2", "Season 2"), L("punolk", "Frank Castle", "Frank Castle")] }),
+  mk({ id: "zombiesws", type: "anim", it: "Marvel Zombies: The Winter Soldier", en: "Marvel Zombies: The Winter Soldier", y: 2027, min: 0, c: "#3a4a2a", ab: "MZWS",
+    th: ["multi"], out: "2027-10-01", approx: "m",
+    b: [L("zombies", "Marvel Zombies", "Marvel Zombies")] }),
+  mk({ id: "secretwars", type: "film", it: "Avengers: Secret Wars", en: "Avengers: Secret Wars", y: 2027, min: 0, ph: 6, c: "#3d3569", ab: "SW",
+    th: ["avengers", "multi"], out: "2027-12-17", approx: "m", ok: ["y", "phase"],
+    b: [L("doomsday", "Il film precedente", "The previous film")] }),
+  mk({ id: "xmen28", type: "film", it: "X-Men (2028)", en: "X-Men (2028)", y: 2028, min: 0, c: "#3b4a5c", ab: "XM28",
+    ch: ["wolverine"], out: "2028-05-05",
+    b: [L("bnd", "Jean Grey e il chip inibitore", "Jean Grey and the inhibitor chip"), L("secretwars", "Dopo Secret Wars", "After Secret Wars")] }),
+  mk({ id: "gr28", type: "film", it: "Ghost Rider (2028)", en: "Ghost Rider (2028)", y: 2028, min: 0, c: "#6b2a0a", ab: "GR28",
+    ch: ["ghostrider"], out: "2028-07-28",
+    b: [L("ghostrider2", "I Ghost Rider di prima", "The earlier Ghost Rider films")] }),
+  mk({ id: "bp3", type: "film", it: "Black Panther 3", en: "Black Panther 3", y: 2028, min: 0, c: "#3a2a5e", ab: "BP3",
+    ch: ["blackpanther"], out: "2028-12-15",
+    b: [L("wf", "Il secondo Black Panther", "The second Black Panther"), L("bp", "Il primo Black Panther", "The first Black Panther")] }),
 ];
 
 // Blocco 2 - fuori dall'MCU, presenti su Disney+ Italia
@@ -552,8 +590,15 @@ const OTHERS: Title[] = [
   mk({ uni: "animation", id: "sm2017", type: "anim", it: "Spider-Man", en: "Marvel's Spider-Man", y: 2017, min: 1320, eps: 60, c: "#8a1c2a", ab: "SM17", ch: ["spidey"], ok: DPS }),
   mk({ uni: "animation", id: "smshorts", type: "anim", it: "Spider-Man (Shorts)", en: "Spider-Man (Shorts)", y: 2017, min: 20, eps: 6, c: "#8a1c2a", ab: "SMS", ch: ["spidey"], ok: DPS }),
   mk({ uni: "animation", id: "xmen97", type: "anim", it: "X-Men ’97", en: "X-Men ’97", y: 2024, min: 570, eps: 19, c: "#3b4a5c", ab: "X97", ch: ["wolverine"], ok: DPS,
-    b: [L("xmen92", "La serie del 1992", "The 1992 series")] }),
-  mk({ uni: "animation", id: "fnsm", type: "anim", it: "Il vostro amichevole Spider-Man di quartiere", en: "Your Friendly Neighborhood Spider-Man", y: 2025, min: 280, eps: 10, c: "#8a1c2a", ab: "FNSM", ch: ["spidey", "daredevil"], ok: DPS }),
+    b: [L("xmen92", "La serie del 1992", "The 1992 series")], a: [L("xmen97s3", "La stagione 3", "Season 3")] }),
+  mk({ uni: "animation", id: "fnsm", type: "anim", it: "Il vostro amichevole Spider-Man di quartiere", en: "Your Friendly Neighborhood Spider-Man", y: 2025, min: 280, eps: 10, c: "#8a1c2a", ab: "FNSM", ch: ["spidey", "daredevil"], ok: DPS,
+    a: [L("fnsm2", "La stagione 2", "Season 2")] }),
+  // Annunciati (06/12/2026, Slashfilm / Variety): stagione 2 dal 13/01/2027,
+  // X-Men '97 stagione 3 nel 2027 (giorno e mese non ancora annunciati)
+  mk({ uni: "animation", id: "fnsm2", type: "anim", it: "Il vostro amichevole Spider-Man di quartiere (Stagione 2)", en: "Your Friendly Neighborhood Spider-Man (Season 2)", y: 2027, min: 0, c: "#8a1c2a", ab: "FNSM2",
+    ch: ["spidey"], out: "2027-01-13", b: [L("fnsm", "La stagione 1", "Season 1")] }),
+  mk({ uni: "animation", id: "xmen97s3", type: "anim", it: "X-Men ’97 (Stagione 3)", en: "X-Men ’97 (Season 3)", y: 2027, min: 0, c: "#3b4a5c", ab: "X97·3",
+    ch: ["wolverine"], out: "2027-12-31", approx: "y", b: [L("xmen97", "Le stagioni precedenti", "The previous seasons")] }),
   mk({ uni: "animation", id: "jeff", type: "anim", it: "Jeff e i suoi amici supereroi", en: "Jeff and His Superhero Friends", y: 2026, min: 30, eps: 6, c: "#2a5a6b", ab: "JEFF", ok: DPS }),
 
   // Spider-Man e Sony (fuori da Disney+)
@@ -569,7 +614,10 @@ const OTHERS: Title[] = [
     b: [L("venom", "Il primo film", "The first film")], a: [L("nwh", "Eddie nell'MCU (scena post-credits)", "Eddie in the MCU (post-credits scene)"), L("venom3", "Il seguito", "The sequel")] }),
   mk({ uni: "sony", id: "morbius", type: "film", it: "Morbius", en: "Morbius", y: 2022, min: 104, c: "#2a3a4a", ab: "MRB" }),
   mk({ uni: "sony", id: "atsv", type: "anim", it: "Spider-Man: Across the Spider-Verse", en: "Spider-Man: Across the Spider-Verse", y: 2023, min: 140, c: "#6b1f5a", ab: "ATSV", ch: ["spidey"],
-    b: [L("spiderverse", "Il primo film", "The first film")] }),
+    b: [L("spiderverse", "Il primo film", "The first film")], a: [L("beyond", "Il finale della trilogia", "The end of the trilogy")] }),
+  // Annunciato: Sony Pictures Animation, al cinema dal 18/06/2027 (data USA)
+  mk({ uni: "sony", id: "beyond", type: "anim", it: "Spider-Man: Beyond the Spider-Verse", en: "Spider-Man: Beyond the Spider-Verse", y: 2027, min: 0, c: "#6b1f5a", ab: "BTSV",
+    ch: ["spidey"], th: ["multi"], out: "2027-06-18", b: [L("atsv", "Il film precedente", "The previous film")] }),
   mk({ uni: "sony", id: "madameweb", type: "film", it: "Madame Web", en: "Madame Web", y: 2024, min: 116, c: "#6b2a3a", ab: "MW" }),
   mk({ uni: "sony", id: "venom3", type: "film", it: "Venom: The Last Dance", en: "Venom: The Last Dance", y: 2024, min: 109, c: "#1a1a22", ab: "VNM3", ch: ["venom"],
     b: [L("venom2", "Il film precedente", "The previous film"), L("nwh", "Eddie torna dall'MCU", "Eddie returns from the MCU")] }),
@@ -600,7 +648,7 @@ const OTHERS: Title[] = [
     a: [L("ghostrider2", "Il seguito", "The sequel")] }),
   mk({ uni: "other", id: "warzone", type: "film", it: "Punisher - Zona di guerra", en: "Punisher: War Zone", y: 2008, min: 103, c: "#2a2a2a", ab: "PWZ", ch: ["punisher"] }),
   mk({ uni: "other", id: "ghostrider2", type: "film", it: "Ghost Rider - Spirito di vendetta", en: "Ghost Rider: Spirit of Vengeance", y: 2012, min: 96, c: "#6b2a0a", ab: "GR2", ch: ["ghostrider"],
-    b: [L("ghostrider", "Il primo film", "The first film")] }),
+    b: [L("ghostrider", "Il primo film", "The first film")], a: [L("gr28", "Ghost Rider nell'MCU", "Ghost Rider in the MCU")] }),
 
   // Serie live-action fuori dalla timeline MCU (Marvel Television, ABC, Hulu, Freeform, FX…)
   mk({ uni: "tv", id: "hulk77", type: "serie", it: "L'incredibile Hulk (1977)", en: "The Incredible Hulk", y: 1977, min: 3800, eps: 80, c: "#2f5d3a", ab: "HLK77", ch: ["hulk"] }),
@@ -669,8 +717,36 @@ const OTHERS: Title[] = [
   mk({ uni: "animation", id: "moongirl", type: "anim", it: "Moon Girl and Devil Dinosaur", en: "Moon Girl and Devil Dinosaur", y: 2023, min: 700, eps: 31, c: "#6b2a6b", ab: "MGDD" }),
 ];
 
-/** Tutti i titoli in ordine di uscita (sort stabile: a parità di anno resta l'ordine scritto) */
-export const DATA: Title[] = [...MCU, ...OTHERS].sort((a, b) => a.y - b.y);
+/**
+ * Tutti i titoli, usciti e annunciati, in ordine di uscita (sort stabile: a
+ * parità di anno resta l'ordine scritto; gli annunciati per data di uscita)
+ */
+export const ALL: Title[] = [...MCU, ...OTHERS].sort((a, b) => a.y - b.y || (a.out ?? "").localeCompare(b.out ?? ""));
 
-/** Accesso rapido per id */
-export const BY_ID: Record<string, Title> = Object.fromEntries(DATA.map((d) => [d.id, d]));
+/**
+ * Solo i titoli già usciti: sono quelli che contano per statistiche, badge e
+ * "prossimo da guardare". Si calcola all'apertura dell'app, quindi un titolo
+ * annunciato entra qui da solo il giorno in cui esce.
+ */
+export const DATA: Title[] = ALL.filter((d) => !isSoon(d));
+
+/** Titoli annunciati e non ancora usciti, dal più vicino */
+export const SOON: Title[] = ALL.filter(isSoon).sort((a, b) => (a.out as string).localeCompare(b.out as string));
+
+/** Una prossima uscita: il titolo annunciato e la sua lista di preparazione */
+export interface Upcoming {
+  id: string;
+  t: Title["t"];
+  date: string;          // AAAA-MM-GG
+  approx?: "m" | "y";    // data non esatta (solo mese o solo anno)
+  list: string[];        // lista ufficiale (vuota = non ancora pubblicata)
+}
+
+/** Prossime uscite (Preparazione e Home), dalla più vicina */
+export const UPCOMING: Upcoming[] = SOON.map((d) => ({
+  id: d.id, t: d.t, date: d.out as string, approx: d.approx,
+  list: PREP_LISTS.find((p) => p.id === d.id)?.list ?? [],
+}));
+
+/** Accesso rapido per id (anche gli annunciati: hanno la loro scheda) */
+export const BY_ID: Record<string, Title> = Object.fromEntries(ALL.map((d) => [d.id, d]));

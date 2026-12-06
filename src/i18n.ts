@@ -33,6 +33,10 @@ const it = {
   deleteMissing: "Eliminazione non ancora disponibile: riprova più tardi o scrivici dalla pagina Privacy.",
   theme: "Tema (su questo dispositivo)", themeAuto: "Automatico", themeLight: "Chiaro", themeDark: "Scuro",
   newTag: "Nuovo", newNote: "Uscito da poco", newTitles: "Appena usciti",
+  // titoli annunciati e riedizioni
+  soonTag: "In arrivo", soonNote: "Annunciato: si potrà segnare come visto quando esce", releaseDate: "Uscita", announced: "Annunciati",
+  openCard: "Apri la scheda", noUpcoming: "Nessuna uscita annunciata al momento",
+  reRelease: "Riedizione", reScenes: "Scene dopo i titoli nuove", reChanges: "Cambiamenti nel film",
   watchlist: "Da vedere", addWatch: "Da vedere", inWatch: "In lista", watchAll: "Tutta la lista",
   watchEmpty: "Nessun titolo in lista: nella scheda di un titolo tocca «Da vedere» per aggiungerlo.",
   watchNone: "Nessun titolo da vedere in questa vista.",
@@ -155,6 +159,10 @@ const en: Record<keyof typeof it, string> = {
   deleteMissing: "Deletion isn't available yet: try again later or contact us from the Privacy page.",
   theme: "Theme (on this device)", themeAuto: "Automatic", themeLight: "Light", themeDark: "Dark",
   newTag: "New", newNote: "Just released", newTitles: "Just released",
+  // announced titles and re-releases
+  soonTag: "Coming soon", soonNote: "Announced: you can mark it as seen once it's out", releaseDate: "Release", announced: "Announced",
+  openCard: "Open the page", noUpcoming: "No announced releases right now",
+  reRelease: "Re-release", reScenes: "New post-credits scenes", reChanges: "Changes in the film",
   watchlist: "Watchlist", addWatch: "Watchlist", inWatch: "In list", watchAll: "Whole list",
   watchEmpty: "Your list is empty: on a title's page tap “Watchlist” to add it.",
   watchNone: "No titles to watch in this view.",

@@ -17,6 +17,7 @@ import { api } from "./api";
 import { onUserChange, signOut, type User } from "./auth";
 import { BY_ID, DATA } from "./data/titles";
 import type { Lang, Profile, SavedData } from "./types";
+import { isSoon } from "./utils";
 
 const LEGACY_KEY = "marvel-tracker-v1";   // dati salvati nel browser prima degli account
 const CACHE_PREFIX = "marvel-tracker-v1:"; // + id utente: copia locale dei dati dell'account
@@ -293,6 +294,9 @@ export function resolveBrowserData(choice: "browser" | "account" | "merge") {
 /** Numero totale di episodi di un titolo (0 per i film) */
 const epsOf = (id: string) => (BY_ID[id]?.type !== "film" ? BY_ID[id]?.eps ?? 0 : 0);
 
+/** true se il titolo è annunciato e non ancora uscito (niente visto, voto, episodi) */
+const notOut = (id: string) => !!BY_ID[id] && isSoon(BY_ID[id]);
+
 /** Posizione di ogni titolo nell'ordine di uscita (DATA è già in quell'ordine) */
 const RELEASE_POS: Record<string, number> = Object.fromEntries(DATA.map((d, i) => [d.id, i]));
 
@@ -309,6 +313,7 @@ function backAfter(d: SavedData, id: string): number | undefined {
 
 /** Segna/toglie "visto". Per le serie spunta (o azzera) tutti gli episodi. */
 export function setSeen(id: string, on: boolean) {
+  if (notOut(id)) return; // un titolo "In arrivo" non si può ancora vedere
   const d = state.data;
   const n = epsOf(id);
   setData({
@@ -339,6 +344,7 @@ export const toggleSeen = (id: string) => setSeen(id, !state.data.seen[id]);
 
 /** Spunta/toglie un episodio. La serie è "vista" solo con tutti gli episodi. */
 export function toggleEp(id: string, ep: number) {
+  if (notOut(id)) return;
   const d = state.data;
   const set = new Set(d.eps[id] || []);
   if (set.has(ep)) set.delete(ep); else set.add(ep);
@@ -355,6 +361,7 @@ export function toggleEp(id: string, ep: number) {
  * Votare un FILM lo segna anche come visto (una serie no: magari sei a metà).
  */
 export function rate(id: string, n: number) {
+  if (notOut(id)) return;
   const d = state.data;
   const value = d.rating[id] === n ? 0 : n;
   const markSeen = value > 0 && !epsOf(id) && !d.seen[id];
