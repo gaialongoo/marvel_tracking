@@ -14,7 +14,8 @@
 //      Marvel su Disney+) -> titoli italiani ufficiali.
 // [M]  marvel.com - Spider-Man: Brand New Day: al cinema dal 31/07/2026.
 // [D]  Disney (D23 2026, articoli Disney+) -> Wonder Man (27/01/2026, 8 ep.),
-//      VisionQuest (14/10/2026, 8 ep.), Avengers: Doomsday (18/12/2026).
+//      VisionQuest (14/10/2026, 8 ep.), Avengers: Doomsday (in Italia 16/12/2026, Disney Italia;
+//      negli USA 18/12/2026).
 //
 // Ogni titolo ha "unverified": l'elenco dei campi non ancora confermati da
 // una fonte ufficiale (durate, episodi, post-credits… non comparivano nelle
@@ -507,7 +508,7 @@ const MCU: Title[] = [
   // Fase solo dove è ufficiale (Doomsday e Secret Wars chiudono la Fase 6).
   mk({ id: "doomsday", type: "film", it: "Avengers: Doomsday", en: "Avengers: Doomsday", y: 2026, min: 0, ph: 6, c: "#2f4a2a", ab: "DOOM",
     ch: ["thor", "falcon", "loki", "antman", "shangchi", "blackpanther", "blackwidow", "fantastic4", "wolverine"], th: ["avengers", "multi"],
-    out: "2026-12-18", ok: ["y", "phase"],
+    out: "2026-12-16", ok: ["y", "phase"],
     b: [L("eg", "Le scene della riedizione Encore", "The Encore re-release scenes"), L("bnd", "Strange e Wong (scena della riedizione)", "Strange and Wong (re-release scene)"),
       L("visionquest", "Destino risveglia Wanda", "Doom awakens Wanda"), L("ff", "Il Dottor Destino", "Doctor Doom"), L("thunderbolts", "I Nuovi Vendicatori", "The New Avengers"), L("loki2", "La TVA e il Multiverso", "The TVA and the Multiverse")],
     a: [L("secretwars", "Il seguito diretto", "The direct sequel")] }),

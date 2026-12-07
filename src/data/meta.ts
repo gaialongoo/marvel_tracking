@@ -100,8 +100,9 @@ export const GEMS: (I18nText & { k: string })[] = [
 // - The Punisher: One Last Kill: Disney+, 12/05/2026 alle 18 ora del Pacifico
 //   -> in Italia è il 13/05 (annuncio su marvel.com)
 export const RELEASE_DATES: Record<string, string> = {
-  // Avengers: Doomsday: 18/12/2026 (Disney+), così dal giorno dell'uscita è «Nuovo»
-  doomsday: "2026-12-18",
+  // Avengers: Doomsday: al cinema in Italia dal 16/12/2026 (Disney Italia; negli USA il 18/12),
+  // così dal giorno dell'uscita è «Nuovo»
+  doomsday: "2026-12-16",
   visionquest: "2026-10-14",
   bnd: "2026-07-29",
   punolk: "2026-05-13",
