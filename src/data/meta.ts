@@ -70,13 +70,18 @@ export const PATHS: Path[] = [
  * - Avengers: Doomsday: riga "Avengers: Doomsday – Inizia il conto alla
  *   rovescia" di Disney+ Italia. Conversioni: il riquadro "Loki" = entrambe
  *   le stagioni; "Avengers: Endgame Extra" (versione Extra) = Avengers: Endgame.
+ *   La riga completa ha 16 riquadri: oltre ai primi 10 ci sono Doctor Strange
+ *   nel Multiverso della Follia, Wakanda Forever, Deadpool & Wolverine,
+ *   Brave New World, Thunderbolts*, I Fantastici 4: Gli Inizi e VisionQuest.
  * Gli altri annunciati non hanno ancora una lista ufficiale.
  * Nessuna proposta nostra: solo liste ufficiali (scelta dell'utente).
  */
 export const PREP_LISTS: { id: string; t: I18nText; list: string[] }[] = [
   {
     id: "doomsday", t: { it: "Avengers: Doomsday", en: "Avengers: Doomsday" },
-    list: ["xmen", "x2", "ca", "avg", "iw", "eg", "loki1", "loki2", "shangchi", "nwh"],
+    // 16 riquadri (14 film, Loki e VisionQuest), nell'ordine di Disney+
+    list: ["xmen", "x2", "ca", "avg", "iw", "eg", "loki1", "loki2", "shangchi", "nwh",
+      "dsmom", "wf", "dpw", "bnw", "thunderbolts", "ff", "visionquest"],
   },
 ];
 
