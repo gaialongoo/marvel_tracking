@@ -265,3 +265,18 @@ end;
 $$;
 revoke all on function public.delete_my_account() from public, anon;
 grant execute on function public.delete_my_account() to authenticated;
+
+-- ============================================================================
+-- TENERE SVEGLIO IL PROGETTO — sul piano gratuito Supabase mette in pausa il
+-- progetto dopo 7 giorni con poche richieste al database. Il backend
+-- (worker/src/index.ts, funzione "scheduled") chiama questa funzione una
+-- volta al giorno. Non legge né scrive nessuna tabella: risponde solo 1.
+-- La può chiamare anche chi non ha fatto l'accesso (ruolo "anon"), perché il
+-- Worker la chiama senza utente.
+-- ============================================================================
+create or replace function public.keep_alive() returns integer
+language sql stable set search_path = '' as $$
+  select 1;
+$$;
+revoke all on function public.keep_alive() from public;
+grant execute on function public.keep_alive() to anon, authenticated;

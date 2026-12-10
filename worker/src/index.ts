@@ -436,6 +436,18 @@ async function withUser(req: Request, env: Env, s: Session, m: string, parts: st
 // Ingresso del Worker
 // ---------------------------------------------------------------------------
 export default {
+  /**
+   * Attività programmata (orario in wrangler.toml, sezione [triggers]): una
+   * volta al giorno chiama la funzione keep_alive di Supabase
+   * (supabase/schema.sql), così il progetto gratuito non va in pausa dopo
+   * 7 giorni senza visite. Se la chiamata fallisce lancia un errore, che
+   * compare nei log del Worker su Cloudflare (Workers → marvel-tracker-api → Log).
+   */
+  async scheduled(_event: unknown, env: Env): Promise<void> {
+    const r = await sb(env, "/rest/v1/rpc/keep_alive", { method: "POST", body: {} });
+    if (!r.ok) throw new Error(`keep_alive non riuscito: stato ${r.status}`);
+  },
+
   async fetch(req: Request, env: Env): Promise<Response> {
     // CORS: rispondo solo ai siti in elenco (marveltracker.com e, in locale, localhost)
     const origin = req.headers.get("Origin") || "";

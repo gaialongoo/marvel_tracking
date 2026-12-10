@@ -9,7 +9,17 @@ compatibility_date = "2025-06-01"
 
 # Indirizzo pubblico: Cloudflare crea da solo il record DNS sul dominio
 routes = [{ pattern = "api.marveltracker.com", custom_domain = true }]
+# Niente indirizzo secondario ….workers.dev: il backend risponde solo su
+# api.marveltracker.com. (Il sottodominio workers.dev dell'account deve però
+# esistere, altrimenti Cloudflare rifiuta l'attività programmata [triggers].)
+workers_dev = false
 
 [vars]
 # Siti che possono chiamare il backend (il sito vero e quello in locale)
 ALLOWED_ORIGINS = "https://marveltracker.com,https://www.marveltracker.com,http://localhost:5173"
+
+# Attività programmata: ogni giorno alle 6:00 (ora UTC) il Worker chiama
+# Supabase (funzione "scheduled" in src/index.ts), così il progetto gratuito
+# non va in pausa per inattività
+[triggers]
+crons = ["0 6 * * *"]
