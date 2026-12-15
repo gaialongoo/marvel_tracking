@@ -10,7 +10,8 @@ export function useMetaLine() {
   const { t } = useT();
   const { data } = useStore();
   return (d: Title) => {
-    if (!hasEps(d)) return `${d.y} · ${t(d.type)} · ${d.min} ${t("min")}`;
+    // durata 0 = non ancora nota (titolo appena uscito): non la mostro
+    if (!hasEps(d)) return `${d.y} · ${t(d.type)}` + (d.min > 0 ? ` · ${d.min} ${t("min")}` : "");
     const n = epsSeen(data, d.id);
     return `${d.y} · ${t(d.type)} · ${n && n < (d.eps as number) ? `${n}/` : ""}${d.eps} ${t("eps")}`;
   };

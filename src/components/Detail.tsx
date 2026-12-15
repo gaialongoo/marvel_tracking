@@ -214,9 +214,12 @@ function Texts({ d }: { d: Title }) {
 function PostCredits({ d }: { d: Title }) {
   const { t, lang } = useT();
   const pcs = TEXTS[d.id]?.pc ?? [];
+  // Titolo appena uscito (aveva una data "out") di cui non sappiamo ancora
+  // quante scene ci sono: niente "nessuna scena", ma "non ancora note"
+  const unknown = !!d.out && !d.pc && d.unverified.includes("pc");
   return (
     <div className="block">
-      <span className="eyebrow">{t("postcredits")} · {d.pc}</span>
+      <span className="eyebrow">{t("postcredits")} · {unknown ? "?" : d.pc}</span>
       <div className="card">
         {d.pc ? Array.from({ length: d.pc }, (_, i) => {
           // Nelle serie il testo inizia con "Episodio N · …": l'episodio non è
@@ -234,7 +237,7 @@ function PostCredits({ d }: { d: Title }) {
               </div>
             </div>
           );
-        }) : <div className="empty">{t("noPc")}</div>}
+        }) : <div className="empty">{t(unknown ? "pcUnknown" : "noPc")}</div>}
       </div>
     </div>
   );

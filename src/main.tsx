@@ -13,6 +13,7 @@ import "@fontsource/ibm-plex-mono/600.css";
 import "./styles.css";
 import { rememberInvite } from "./share";
 import { applyTheme } from "./theme";
+import { watchReleases } from "./release";
 
 // Tema chiaro/scuro subito, prima di disegnare (niente lampo di colore sbagliato)
 applyTheme();
@@ -25,6 +26,9 @@ import App from "./App.tsx";
 // Se si arriva da un link di invito (#/u/<tag>) lo ricordo subito, prima
 // che l'accesso o la conferma dell'email cambino l'indirizzo
 rememberInvite();
+
+// A mezzanotte del giorno di uscita di un titolo la pagina si aggiorna da sola
+watchReleases();
 
 createRoot(document.getElementById("root")!).render(
   <StrictMode>
