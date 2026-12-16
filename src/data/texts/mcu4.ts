@@ -387,4 +387,23 @@ export const MCU4: Record<string, TitleTexts> = {
       },
     ],
   },
+  // Avengers: Doomsday (uscito il 16/12/2026). Premessa da it.wikipedia,
+  // trama da en.wikipedia (lette il 16/12/2026). La scena dopo i titoli la
+  // descrive per ora solo CULTR (16/12/2026): scelta dell'utente, da ricontrollare.
+  doomsday: {
+    syn: {
+      it: "Quattordici mesi dopo Thunderbolts*, tre Terre di universi diversi stanno per scontrarsi. Avengers, Wakanda, Nuovi Vendicatori, Fantastici Quattro e X-Men devono unire le forze contro una minaccia mai vista: Victor von Doom, il Dottor Destino.",
+      en: "Fourteen months after Thunderbolts*, three Earths from different universes are about to collide. The Avengers, Wakanda, the New Avengers, the Fantastic Four and the X-Men must join forces against a threat like no other: Victor von Doom, Doctor Doom.",
+    },
+    full: {
+      it: "Su Terra-828 un'incursione sta portando Terra-616 e Terra-10005 a scontrarsi con il mondo dei Fantastici Quattro. Per attivare un cannone al plasma su ogni Terra, i Fantastici Quattro chiedono aiuto a Destino e a Steve Rogers, che vive lì con Peggy Carter e il figlio James da quando Loki li ha aiutati a sfuggire alla TVA. Su Terra-616 incontrano gli Avengers e i Nuovi Vendicatori e si dividono: Reed Richards e Yelena Belova vanno con Destino su Terra-10005, dagli X-Men; Sue Storm chiede a M'Baku e a Namor i generatori di Wakanda e Talokan; Thor e Rogers vanno alla TVA a cercare Loki. Lì scoprono la verità: Destino ha strappato il cuore a Loki per provocare le incursioni, per vendicarsi dell'incidente causato da Rogers su Terra-828 che gli ha ucciso la famiglia e lo ha sfigurato. Destino punta i cannoni di 616 e 828 su Terra-10005: Namor e Sue distruggono quello di 616 e Scott Lang si sacrifica per distruggere quello di 828, ma Destino annienta comunque Terra-10005 e quasi tutti gli X-Men. Gli eroi sopravvissuti lo affrontano a Latveria, dove molti spariscono in una nebbia nera. Thor, con la forza di Odino, lo sconfigge e gli toglie la maschera, ma resta paralizzato: Destino ha il volto di Tony Stark. Destino uccide Thor, rapisce la famiglia di Rogers e sacrifica James per prenderne l'anima. Mentre 616 e 828 si scontrano, con il cuore di Loki e l'anima di James crea un nuovo mondo dai resti: gli eroi catturati vengono messi in animazione sospesa e poi ricondizionati per servirlo. Intanto, altrove, si schianta una capsula con dentro una variante di Stark priva di sensi.",
+      en: "On Earth-828 an incursion is setting Earth-616 and Earth-10005 on a collision course with the Fantastic Four's world. To fire a plasma cannon on each Earth, the Fantastic Four turn to Doom and to Steve Rogers, who lives there with Peggy Carter and their son James since Loki helped them escape the TVA. On Earth-616 they meet the Avengers and the New Avengers and split up: Reed Richards and Yelena Belova go with Doom to Earth-10005 and the X-Men; Sue Storm asks M'Baku and Namor for the generators of Wakanda and Talokan; Thor and Rogers go to the TVA to look for Loki. There they learn the truth: Doom ripped out Loki's heart to trigger the incursions, as revenge for the accident Rogers caused on Earth-828 that killed his family and disfigured him. Doom aims the 616 and 828 cannons at Earth-10005: Namor and Sue destroy the 616 cannon and Scott Lang sacrifices himself to destroy the 828 one, but Doom still wipes out Earth-10005 and most of the X-Men. The surviving heroes confront him in Latveria, where many vanish into a black fog. Thor, with Odin's strength, defeats him and tears off his mask, but freezes: Doom has Tony Stark's face. Doom kills Thor, abducts Rogers' family and sacrifices James for his soul. As 616 and 828 collide, he uses Loki's heart and James' soul to build a new world from the remnants: the captured heroes are put in suspended animation and then brainwashed to serve him. Meanwhile, elsewhere, a capsule carrying an unconscious Stark variant crashes.",
+    },
+    pc: [
+      {
+        it: "Solo nelle sale Infinity Vision (secondo Disney) · Alla fine di tutti i titoli, per pochi secondi, un Hulk Rosso selvaggio carica in sella a un dinosauro: un richiamo alla Terra Selvaggia di Battleworld, in vista di Avengers: Secret Wars.",
+        en: "Only in Infinity Vision screenings (according to Disney) · At the very end of the credits, for a few seconds, a feral Red Hulk charges riding a dinosaur: a nod to Battleworld's Savage Land, ahead of Avengers: Secret Wars.",
+      },
+    ],
+  },
 };

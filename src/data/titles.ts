@@ -506,9 +506,13 @@ const MCU: Title[] = [
   // (Doomsday), Variety / Hollywood Reporter / Slashfilm (date annunciate da
   // Disney e Marvel Studios al D23 2026 e al Comic-Con 2026).
   // Fase solo dove è ufficiale (Doomsday e Secret Wars chiudono la Fase 6).
-  mk({ id: "doomsday", type: "film", it: "Avengers: Doomsday", en: "Avengers: Doomsday", y: 2026, min: 0, ph: 6, c: "#2f4a2a", ab: "DOOM",
+  // Doomsday è uscito il 16/12/2026: 149 minuti (151 nelle sale Infinity
+  // Vision, it.wikipedia letta il 16/12/2026) e 1 scena dopo i titoli, che
+  // secondo Disney (a IGN, 15/12/2026) c'è solo nelle sale Infinity Vision.
+  // La scena resta "da verificare": per ora la descrive una sola fonte.
+  mk({ id: "doomsday", type: "film", it: "Avengers: Doomsday", en: "Avengers: Doomsday", y: 2026, min: 149, ph: 6, c: "#2f4a2a", ab: "DOOM", pc: 1,
     ch: ["thor", "falcon", "loki", "antman", "shangchi", "blackpanther", "blackwidow", "fantastic4", "wolverine"], th: ["avengers", "multi"],
-    out: "2026-12-16", ok: ["y", "phase"],
+    out: "2026-12-16", ok: ["it", "y", "phase", "min"],
     b: [L("eg", "Le scene della riedizione Encore", "The Encore re-release scenes"), L("bnd", "Strange e Wong (scena della riedizione)", "Strange and Wong (re-release scene)"),
       L("visionquest", "Destino risveglia Wanda", "Doom awakens Wanda"), L("ff", "Il Dottor Destino", "Doctor Doom"), L("thunderbolts", "I Nuovi Vendicatori", "The New Avengers"), L("loki2", "La TVA e il Multiverso", "The TVA and the Multiverse")],
     a: [L("secretwars", "Il seguito diretto", "The direct sequel")] }),
