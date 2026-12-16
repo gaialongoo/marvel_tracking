@@ -3,6 +3,9 @@
 // L'indirizzo completo si compone in components/Thumb.tsx (image.tmdb.org).
 // Fonte: The Movie Database (TMDB). Le locandine appartengono ai rispettivi
 // proprietari. Rilanciare lo script almeno ogni 6 mesi (condizioni TMDB).
+// Avengers: Doomsday aggiunto il 2026-12-16 con lo stesso script (solo quella
+// voce: le altre locandine sono rimaste quelle del 2026-11-26). Per Doomsday
+// anche in italiano la locandina con Destino e il titolo (scelta dell'utente).
 export const POSTERS: Record<string, { it?: string; en?: string }> = {
  "msh66": {
   "it": "/nkY0h3WxWWKIxrcpUJdziMV3IN3.jpg",
@@ -747,5 +750,9 @@ export const POSTERS: Record<string, { it?: string; en?: string }> = {
  "visionquest": {
   "it": "/tcNNmG5ZCsLW0lT0Lkbo0mK9Mf1.jpg",
   "en": "/WGyAyBPncfuu8MZhLY9RtfZPM0.jpg"
+ },
+ "doomsday": {
+  "it": "/jzPwsojjFStf5lR5Nm07w2hH56G.jpg",
+  "en": "/jzPwsojjFStf5lR5Nm07w2hH56G.jpg"
  }
 };

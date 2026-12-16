@@ -389,7 +389,7 @@ export const MCU4: Record<string, TitleTexts> = {
   },
   // Avengers: Doomsday (uscito il 16/12/2026). Premessa da it.wikipedia,
   // trama da en.wikipedia (lette il 16/12/2026). La scena dopo i titoli la
-  // descrive per ora solo CULTR (16/12/2026): scelta dell'utente, da ricontrollare.
+  // descrive CULTR (16/12/2026) ed è confermata dall'utente, che l'ha vista in sala.
   doomsday: {
     syn: {
       it: "Quattordici mesi dopo Thunderbolts*, tre Terre di universi diversi stanno per scontrarsi. Avengers, Wakanda, Nuovi Vendicatori, Fantastici Quattro e X-Men devono unire le forze contro una minaccia mai vista: Victor von Doom, il Dottor Destino.",
