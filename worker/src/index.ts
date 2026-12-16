@@ -42,6 +42,12 @@ interface Tokens { access_token: string; refresh_token: string; expires_in: numb
 const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/;
 const HANDLE_RE = /^[a-z0-9_]{3,20}$/;
 const REASONS = ["handle", "name", "bio", "spam", "other"];
+/** id di un titolo del catalogo (es. "eg", "os-carter"), come nel database */
+const TITLE_RE = /^[a-z0-9-]{1,40}$/;
+/** id di un commento (numero intero positivo) */
+const ID_RE = /^[1-9][0-9]{0,15}$/;
+/** Lunghezza massima di un commento (la stessa del database) */
+const MAX_COMMENT = 1000;
 /** Dimensione massima di una richiesta (i dati di un utente sono pochi KB) */
 const MAX_BODY = 256 * 1024;
 /** Codici di PostgREST/Postgres che vogliono dire "tabella non ancora creata" */
@@ -140,6 +146,8 @@ async function db(env: Env, s: Session, path: string, init: { method?: string; b
     const code: string = r.data?.code || "";
     if (MISSING.includes(code)) throw new HttpError("missing", 503);
     if (code === "23505") throw new HttpError("duplicate", 409);   // c'è già (vincolo "unico")
+    if (code === "42501") throw new HttpError("denied", 403);      // vietato dalle regole RLS
+    if (code === "23514") throw new HttpError("invalid", 400);     // dati fuori dalle regole (check)
     if (r.status === 401) throw new HttpError("session", 401);     // token non più valido
     throw new HttpError("db", 502);
   }
@@ -419,8 +427,86 @@ async function withUser(req: Request, env: Env, s: Session, m: string, parts: st
     }
   }
 
+  // --- commenti della community ---
+  // tutti i commenti di un titolo, con autore, voto, "mi piace" e risposte
+  if (a === "comments" && b && !c && m === "GET") {
+    if (!TITLE_RE.test(b)) return fail("bad_id");
+    const rows: Json[] = (await db(env, s, `comments?select=id,user_id,parent_id,body,created_at,updated_at&title_id=eq.${b}&order=created_at.asc&limit=1000`)) ?? [];
+    if (!rows.length) return json({ comments: [] });
+    const ids = rows.map((r) => r.id);
+    const users = [...new Set(rows.map((r) => r.user_id as string))];
+    // autori (scheda pubblica), "mi piace" e voti di chi ha scritto un commento principale
+    const cards: Record<string, ReturnType<typeof person>> = {};
+    for (const x of (await db(env, s, `handles?select=${PERSON}&user_id=in.(${users.join(",")})`)) ?? []) cards[x.user_id] = person(x);
+    const likes: Json[] = (await db(env, s, `comment_likes?select=comment_id,user_id&comment_id=in.(${ids.join(",")})`)) ?? [];
+    const rr = await sb(env, "/rest/v1/rpc/comment_ratings", { method: "POST", token: s.at, body: { t: b } });
+    const ratings: Record<string, number> = {};
+    if (rr.ok) for (const x of rr.data ?? []) ratings[x.user_id] = Number(x.rating) || 0;
+    return json({
+      comments: rows.map((r) => {
+        const mine = likes.filter((l) => l.comment_id === r.id);
+        return {
+          id: r.id, parent: r.parent_id ?? null, body: r.body,
+          // chi ha tolto il proprio tag compare con un segnaposto
+          user: cards[r.user_id] ?? { id: r.user_id, handle: "?", name: null, avatar: null },
+          created: r.created_at, edited: r.updated_at !== r.created_at,
+          rating: r.parent_id ? 0 : ratings[r.user_id] ?? 0,
+          likes: mine.length, liked: mine.some((l) => l.user_id === me), mine: r.user_id === me,
+        };
+      }),
+    });
+  }
+  // scrivi un commento (o una risposta, con "parent")
+  if (a === "comments" && b && !c && m === "POST") {
+    if (!TITLE_RE.test(b)) return fail("bad_id");
+    const bd = await body(req);
+    const text = str(bd.body, MAX_COMMENT);
+    if (!text) return fail("empty");
+    const parent = bd.parent == null ? null : Number(bd.parent);
+    if (parent !== null && !(Number.isInteger(parent) && parent > 0)) return fail("bad_id");
+    const rows = await db(env, s, "comments", { method: "POST", prefer: "return=representation",
+      body: { user_id: me, title_id: b, parent_id: parent, body: text } });
+    return json({ id: rows?.[0]?.id ?? null });
+  }
+  // modifica o cancella un mio commento
+  if (a === "comment" && b && !c && (m === "PUT" || m === "DELETE")) {
+    if (!ID_RE.test(b)) return fail("bad_id");
+    if (m === "DELETE") {
+      await db(env, s, `comments?id=eq.${b}&user_id=eq.${me}`, { method: "DELETE", prefer: "return=minimal" });
+      return json({ ok: true });
+    }
+    const text = str((await body(req)).body, MAX_COMMENT);
+    if (!text) return fail("empty");
+    await db(env, s, `comments?id=eq.${b}&user_id=eq.${me}`, { method: "PATCH", prefer: "return=minimal",
+      body: { body: text, updated_at: new Date().toISOString() } });
+    return json({ ok: true });
+  }
+  // metti o togli "mi piace"
+  if (a === "comment" && b && c === "like" && (m === "POST" || m === "DELETE")) {
+    if (!ID_RE.test(b)) return fail("bad_id");
+    if (m === "POST") {
+      try { await db(env, s, "comment_likes", { method: "POST", prefer: "return=minimal", body: { comment_id: Number(b), user_id: me } }); }
+      catch (e) { if (!(e instanceof HttpError && e.code === "duplicate")) throw e; }
+    } else {
+      await db(env, s, `comment_likes?comment_id=eq.${b}&user_id=eq.${me}`, { method: "DELETE", prefer: "return=minimal" });
+    }
+    return json({ ok: true });
+  }
+
   // --- segnalazioni ---
-  if (a === "reports" && m === "POST") {
+  // segnalazione di un commento: autore e copia del testo li prendo dal database
+  if (a === "reports" && b === "comment" && m === "POST") {
+    const bd = await body(req);
+    const id = String(bd.comment ?? "");
+    if (!ID_RE.test(id)) return fail("bad_id");
+    const rows = await db(env, s, `comments?select=user_id,body&id=eq.${id}`);
+    const cm = rows?.[0];
+    if (!cm || cm.user_id === me) return fail("bad_id");
+    await db(env, s, "reports", { method: "POST", prefer: "return=minimal",
+      body: { reporter: me, reported: cm.user_id, reason: "comment", note: str(bd.note, 300), comment_id: Number(id), comment_text: String(cm.body).slice(0, MAX_COMMENT) } });
+    return json({ ok: true });
+  }
+  if (a === "reports" && !b && m === "POST") {
     const bd = await body(req);
     if (typeof bd.id !== "string" || !UUID_RE.test(bd.id) || bd.id === me) return fail("bad_id");
     if (!REASONS.includes(bd.reason)) return fail("bad_reason");

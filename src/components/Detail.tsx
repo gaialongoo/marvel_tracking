@@ -1,7 +1,8 @@
 // Scheda del titolo - pagina a sé (#/t/<id>), con pulsante Home.
-// Sinistra: voto, episodi, sinossi/riassunto, post-credits
-// Destra:   collegamenti prima/dopo
-// Sotto:    mappa dei collegamenti a tutta larghezza
+// Sotto il voto due schede:
+// - Panoramica: a sinistra episodi, sinossi/riassunto, post-credits; a destra
+//   i collegamenti prima/dopo; sotto la mappa dei collegamenti a tutta larghezza
+// - Commenti: i commenti della community (components/Comments.tsx)
 import { useState } from "react";
 import { BY_ID } from "../data/titles";
 import { TEXTS } from "../data/texts";
@@ -12,14 +13,18 @@ import { go, goBack } from "../router";
 import { rate, setSeen, toggleEp, toggleSeen, toggleWatch, useStore } from "../store";
 import type { Link, Title } from "../types";
 import { epsSeen, fmtOut, hasEps, isNew, isSoon } from "../utils";
+import { Comments } from "./Comments";
 import { ConnectionMap } from "./ConnectionMap";
 import { Gem } from "./Gem";
-import { IconBookmark, IconCheckText, IconExternal, IconLock } from "./Icons";
+import { IconBookmark, IconCheckText, IconExternal } from "./Icons";
+import { Spoiler } from "./Spoiler";
 import { Thumb } from "./Thumb";
 
 export function Detail({ id }: { id: string }) {
   const { t, lang } = useT();
   const d = BY_ID[id];
+  // scheda scelta sotto il voto (riparte da Panoramica cambiando titolo)
+  const [tab, setTab] = useState<"overview" | "comments">("overview");
 
   if (!d) {
     return (
@@ -34,37 +39,52 @@ export function Detail({ id }: { id: string }) {
   const ctx = d.uni === "mcu"
     ? (d.phase ? `${t("phaseN")} ${d.phase} · ${d.saga ? t(d.saga) : ""}` : t("noPhase"))
     : UNIVERSES.find((u) => u.k === d.uni)?.[lang] ?? d.uni;
+  const soon = isSoon(d);
+  const comments = tab === "comments" && !soon;
 
   return (
     <div className="page page-enter">
       <button className="back" onClick={goBack}>{t("back")}</button>
       <Head d={d} ctx={ctx} />
 
-      <div className="detail-grid" style={{ marginTop: 26 }}>
+      {/* Commenti: una colonna sola, senza collegamenti e mappa */}
+      <div className={`detail-grid${comments ? " one" : ""}`} style={{ marginTop: 26 }}>
         <div>
-          {/* Annunciato: niente voto, episodi e scene finché non esce */}
-          {!isSoon(d) && <Rating d={d} />}
-          {!isSoon(d) && hasEps(d) && <Episodes d={d} />}
-          <Texts d={d} />
-          {!isSoon(d) && <PostCredits d={d} />}
-          <ReRelease d={d} />
+          {/* Annunciato: niente voto, episodi, scene e commenti finché non esce */}
+          {!soon && <Rating d={d} />}
+          {!soon && (
+            <div className="block d-tabs" role="tablist">
+              <button role="tab" aria-selected={!comments} className={comments ? "" : "on"} onClick={() => setTab("overview")}>{t("tabOverview")}</button>
+              <button role="tab" aria-selected={comments} className={comments ? "on" : ""} onClick={() => setTab("comments")}>{t("tabComments")}</button>
+            </div>
+          )}
+          {comments ? <Comments d={d} /> : <>
+            {!soon && hasEps(d) && <Episodes d={d} />}
+            <Texts d={d} />
+            {!soon && <PostCredits d={d} />}
+            <ReRelease d={d} />
+          </>}
         </div>
-        <div>
-          <div className="block">
-            <span className="eyebrow">{t("links")}</span>
-            <div className="links">
-              <div><div className="eyebrow" style={{ marginBottom: 8 }}>{t("before")}</div><LinkList links={d.before} /></div>
-              <div><div className="eyebrow" style={{ marginBottom: 8 }}>{t("after")}</div><LinkList links={d.after} /></div>
+        {!comments && (
+          <div>
+            <div className="block">
+              <span className="eyebrow">{t("links")}</span>
+              <div className="links">
+                <div><div className="eyebrow" style={{ marginBottom: 8 }}>{t("before")}</div><LinkList links={d.before} /></div>
+                <div><div className="eyebrow" style={{ marginBottom: 8 }}>{t("after")}</div><LinkList links={d.after} /></div>
+              </div>
             </div>
           </div>
-        </div>
+        )}
       </div>
 
-      {/* Mappa a tutta larghezza sotto le due colonne */}
-      <div className="block">
-        <span className="eyebrow">{t("map")}</span>
-        <div className="card" style={{ padding: "18px 20px" }}><ConnectionMap d={d} /></div>
-      </div>
+      {/* Mappa a tutta larghezza sotto le due colonne (solo in Panoramica) */}
+      {!comments && (
+        <div className="block">
+          <span className="eyebrow">{t("map")}</span>
+          <div className="card" style={{ padding: "18px 20px" }}><ConnectionMap d={d} /></div>
+        </div>
+      )}
     </div>
   );
 }
@@ -171,18 +191,6 @@ function Episodes({ d }: { d: Title }) {
         <button onClick={() => setSeen(d.id, true)}>{t("allEps")}</button>
         <button onClick={() => setSeen(d.id, false)}>{t("noEps")}</button>
       </div>
-    </div>
-  );
-}
-
-// Spoiler: testo sfocato finché non lo sblocchi
-function Spoiler({ children }: { children: React.ReactNode }) {
-  const { t } = useT();
-  const [open, setOpen] = useState(false);
-  return (
-    <div className={`spoiler${open ? "" : " locked"}`}>
-      {children}
-      <button className="unlock" onClick={() => setOpen(true)}><IconLock /> {t("unlock")}</button>
     </div>
   );
 }

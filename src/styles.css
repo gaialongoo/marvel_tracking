@@ -1008,3 +1008,78 @@ main{display:block}
   .wl-btns{width:100%}.wl-btns .btn{flex:1;justify-content:center}
   .wl-foot{justify-content:center}
 }
+
+/* ===== Commenti della community (scheda del titolo, components/Comments.tsx) ===== */
+/* Schede Panoramica / Commenti sotto il voto */
+.d-tabs{display:flex;gap:22px;border-bottom:1px solid var(--line)}
+.d-tabs button{padding:0 0 10px;margin-bottom:-1px;border-bottom:2px solid transparent;color:var(--muted);font-weight:500;font-size:14px}
+.d-tabs button.on{color:var(--text);border-color:var(--gold)}
+/* Commenti: una colonna sola, non troppo larga da leggere */
+.detail-grid.one{grid-template-columns:minmax(0,760px)}
+.comments{display:flex;flex-direction:column;gap:12px}
+.comments > .eyebrow{margin-bottom:-4px}
+.cm-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-top:14px;flex-wrap:wrap}
+.cm-order{font-size:11.5px;color:var(--muted)}
+.cm-note{margin:0;font-size:12.5px;color:var(--muted)}
+/* Niente @tag o titolo non visto: spiega perché non si può scrivere */
+.cm-gate{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+.cm-gate p{margin:0;color:var(--muted)}
+/* Un commento */
+.cm-thread{display:flex;flex-direction:column;gap:8px}
+.cm{border:1px solid var(--line);border-radius:10px;padding:12px 14px;background:var(--bg)}
+/* Commento di un amico: bordo e filo oro a sinistra, sfondo appena dorato */
+.cm.friend{border-color:rgba(201,162,75,.45);background:linear-gradient(var(--gold-soft),var(--gold-soft)),var(--bg);box-shadow:inset 3px 0 0 var(--gold)}
+.cm-top{display:flex;align-items:center;gap:10px}
+.cm-av{flex:none;border-radius:50%}
+.cm-who{display:flex;flex-direction:column;gap:2px;min-width:0;flex:1}
+.cm-name{display:flex;align-items:baseline;gap:6px;text-align:left;min-width:0}
+.cm-name b{font-size:13.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cm-name small{font-size:11px;color:var(--muted);white-space:nowrap}
+.cm-name:hover b{color:var(--gold)}
+.cm-meta{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:11px;color:var(--muted)}
+.cm-meta .gems .gem{width:11px;height:11px}
+.cm-meta .gems{gap:2px}
+.cm-tag{font-family:var(--mono);font-size:10px;letter-spacing:.08em;text-transform:uppercase;border:1px solid var(--line);border-radius:999px;padding:0 7px}
+.cm-tag.gold{border-color:var(--gold);color:var(--gold)}
+.cm-add{flex:none;padding:5px 10px;font-size:12px}
+.cm-pending{flex:none;font-size:11px;color:var(--muted)}
+.cm-body{margin:10px 0 0;line-height:1.6;white-space:pre-wrap;overflow-wrap:anywhere}
+.cm .spoiler.locked{min-height:44px}
+/* Azioni sotto il commento */
+.cm-acts{display:flex;align-items:center;gap:16px;margin-top:10px;font-size:12px;color:var(--muted)}
+.cm-acts button{display:inline-flex;align-items:center;gap:5px;color:var(--muted)}
+.cm-acts button:hover{color:var(--text)}
+.cm-acts svg{width:14px;height:14px}
+.cm-like.on{color:var(--red)}
+.cm-like.on:hover{color:var(--red)}
+.cm-report{margin-left:auto}
+/* Risposte: rientrate, con un filo a sinistra */
+.cm-replies{display:flex;flex-direction:column;gap:8px;margin-left:22px;padding-left:12px;border-left:1px solid var(--line)}
+/* Riquadro per scrivere */
+.cm-compose textarea{width:100%;box-sizing:border-box;resize:vertical;min-height:64px;background:var(--surface);color:var(--text);
+  border:1px solid var(--line);border-radius:8px;padding:9px 11px;font:inherit;line-height:1.5}
+.cm-compose textarea:focus{outline:none;border-color:var(--gold)}
+.cm-compose.small textarea{min-height:48px}
+.cm-compose.small{margin-top:10px}
+.cm-compose-foot{display:flex;align-items:center;gap:10px;margin-top:8px;flex-wrap:wrap;font-size:11px;color:var(--muted)}
+.cm-note-s{flex:1;min-width:160px}
+.cm-btns{display:flex;gap:8px;margin-left:auto}
+@media (max-width:640px){
+  .cm-replies{margin-left:8px;padding-left:10px}
+  .cm-acts{gap:12px}
+}
+
+/* Disegnino dei commenti (guida di benvenuto e popup Novità) */
+.wl-cm{display:flex;flex-direction:column;gap:8px;width:240px}
+.wl-cm-card{display:flex;align-items:center;gap:10px;padding:8px 10px;border:1px solid var(--line);border-radius:10px;background:var(--surface2)}
+.wl-cm-card.friend{border-color:rgba(201,162,75,.55);box-shadow:inset 3px 0 0 var(--gold);transform:translateX(-10px)}
+.wl-cm-card:not(.friend){transform:translateX(10px)}
+.wl-cm-lines{flex:1;display:flex;flex-direction:column;gap:6px}
+.wl-cm-lines i{display:block;height:6px;border-radius:3px;background:var(--line)}
+.wl-cm-lines i:last-child{width:60%}
+.wl-cm-heart{color:var(--muted);display:grid;place-items:center}
+.wl-cm-heart svg{width:18px;height:18px}
+.wl-cm-heart.on{color:var(--red)}
+/* Popup Novità: etichetta oro e un solo pulsante al centro */
+.news-tag{color:var(--gold)}
+.news-foot{justify-content:center}

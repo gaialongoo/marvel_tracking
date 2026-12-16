@@ -65,6 +65,7 @@ export interface Profile {
   prefPath?: string;  //  … percorso (se l'ordine è "paths")
   prefTypes?: TitleType[]; // … tipi da guardare (film, serie…); mancante = tutti
   introDone?: boolean; // guida di benvenuto già vista (components/Welcome.tsx)
+  news?: string;       // ultima novità già vista nel popup "Novità" (LATEST_NEWS in components/Welcome.tsx)
 }
 
 /** Dati personali salvati nell'account (e in copia nel browser) */

@@ -14,7 +14,7 @@ import { Prep } from "./components/Prep";
 import { Profile } from "./components/Profile";
 import { FriendPage } from "./components/Friends";
 import { Privacy, SiteFooter } from "./components/Legal";
-import { Welcome } from "./components/Welcome";
+import { News, Welcome } from "./components/Welcome";
 import { takeInvite } from "./share";
 import { TopBar } from "./components/TopBar";
 import { useT } from "./i18n";
@@ -99,8 +99,10 @@ export default function App() {
           {route.page === "friend" && <FriendPage key={route.tag} tag={route.tag} />}
         </main>
         <SiteFooter />
-        {/* guida in 3 schede: solo la prima volta */}
+        {/* guida in 4 schede: solo la prima volta */}
         <Welcome />
+        {/* popup dell'ultima novità: una volta sola, a chi aveva già visto la guida */}
+        <News />
       </AuthGate>
       <Toast />
     </>

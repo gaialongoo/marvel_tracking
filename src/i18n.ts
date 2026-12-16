@@ -126,6 +126,26 @@ const it = {
   bdBrowser: "In questo browser", bdAccount: "Nel tuo account", cntSeen: "visti", cntRated: "votati",
   bdMerge: "Uniscili", bdKeepBrowser: "Tieni quelli del browser", bdKeepAccount: "Tieni quelli dell'account",
   bdNote: "Unire: visti ed episodi si sommano; se un titolo ha due voti diversi vince quello dell'account. Dopo la scelta i dati del browser vengono cancellati.",
+  // Commenti della community (scheda del titolo)
+  tabOverview: "Panoramica", tabComments: "Commenti",
+  newsTag: "Novità", newsOk: "Ho capito",
+  cmOrder: "Prima gli amici, poi i più apprezzati",
+  cmPh: "Cosa ne pensi?", cmPost: "Pubblica", cmYours: "Il tuo commento",
+  cmNeedSeen: "Segna il titolo come visto per scrivere un commento.",
+  cmNeedTag: "Per commentare scegli un @tag nel Profilo.", cmGoProfile: "Vai al Profilo",
+  cmRatingNote: "Accanto al commento comparirà il tuo voto a Gemme su questo titolo.",
+  cmEmpty: "Ancora nessun commento. Scrivi il primo!",
+  cmBlurNote: "Non hai ancora visto questo titolo: i commenti sono sfocati per non rovinarti niente. Puoi aprirli uno a uno.",
+  cmFriend: "Amico", cmYou: "Tu", cmEdited: "modificato",
+  cmReply: "Rispondi", cmReplyPh: "Scrivi una risposta…", cmEdit: "Modifica", cmSave: "Salva", cmCancel: "Annulla",
+  cmDelete: "Elimina", cmDelConfirm: "Eliminare il commento? Spariscono anche le risposte.",
+  cmLike: "Mi piace", cmReport: "Segnala", cmReportPh: "Perché lo segnali? (facoltativo)", cmReportSend: "Invia segnalazione",
+  cmReported: "Segnalazione inviata. Grazie!",
+  cmOffensive: "Il commento contiene parole non permesse.",
+  cmMissing: "I commenti non sono ancora attivi.", cmLoadError: "Non riesco a caricare i commenti. Riprova più tardi.",
+  cmError: "Qualcosa è andato storto. Riprova.",
+  cmDenied: "Per commentare servono un @tag e il titolo segnato come visto.",
+  cmDuplicate: "Hai già commentato questo titolo: puoi modificare il tuo commento.",
 };
 
 /** Stesse chiavi dell'italiano: TypeScript segnala se ne manca una */
@@ -252,6 +272,26 @@ const en: Record<keyof typeof it, string> = {
   bdBrowser: "In this browser", bdAccount: "In your account", cntSeen: "seen", cntRated: "rated",
   bdMerge: "Merge them", bdKeepBrowser: "Keep the browser's", bdKeepAccount: "Keep the account's",
   bdNote: "Merge: seen titles and episodes are combined; if a title has two different ratings, the account's wins. After choosing, the browser data is deleted.",
+  // Community comments (title page)
+  tabOverview: "Overview", tabComments: "Comments",
+  newsTag: "New", newsOk: "Got it",
+  cmOrder: "Friends first, then the most liked",
+  cmPh: "What did you think?", cmPost: "Post", cmYours: "Your comment",
+  cmNeedSeen: "Mark the title as seen to write a comment.",
+  cmNeedTag: "Pick an @tag in your Profile to comment.", cmGoProfile: "Go to Profile",
+  cmRatingNote: "Your Gem rating for this title will appear next to your comment.",
+  cmEmpty: "No comments yet. Be the first!",
+  cmBlurNote: "You haven't seen this title yet: comments are blurred so nothing gets spoiled. You can open them one by one.",
+  cmFriend: "Friend", cmYou: "You", cmEdited: "edited",
+  cmReply: "Reply", cmReplyPh: "Write a reply…", cmEdit: "Edit", cmSave: "Save", cmCancel: "Cancel",
+  cmDelete: "Delete", cmDelConfirm: "Delete this comment? Its replies will be deleted too.",
+  cmLike: "Like", cmReport: "Report", cmReportPh: "Why are you reporting it? (optional)", cmReportSend: "Send report",
+  cmReported: "Report sent. Thank you!",
+  cmOffensive: "The comment contains words that aren't allowed.",
+  cmMissing: "Comments aren't active yet.", cmLoadError: "Couldn't load comments. Try again later.",
+  cmError: "Something went wrong. Try again.",
+  cmDenied: "To comment you need an @tag and the title marked as seen.",
+  cmDuplicate: "You've already commented on this title: you can edit your comment.",
 };
 
 export type StrKey = keyof typeof it;

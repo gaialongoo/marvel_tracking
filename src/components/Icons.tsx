@@ -46,3 +46,11 @@ export const IconSun = () => (
 export const IconMoon = () => (
   <svg {...base} width={13} height={13}><path d="M13.5 9.5A6 6 0 016.5 2.5a6 6 0 107 7z" strokeLinejoin="round" /></svg>
 );
+/** Cuore ("mi piace" sui commenti): pieno se on */
+export const IconHeart = ({ on = false }: { on?: boolean }) => (
+  <svg {...base} fill={on ? "currentColor" : "none"}><path d="M8 13.5S2 10 2 5.8A3 3 0 018 4.4a3 3 0 016 1.4C14 10 8 13.5 8 13.5z" /></svg>
+);
+/** Freccia "rispondi" */
+export const IconReply = () => (
+  <svg {...base}><path d="M6.5 4L2.5 8l4 4M2.5 8H10a3.5 3.5 0 013.5 3.5V13" /></svg>
+);

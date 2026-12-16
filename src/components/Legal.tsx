@@ -12,7 +12,7 @@ import { ArcReactor } from "./ArcReactor";
 import { ThemeButton } from "./ThemeButton";
 
 /** Ultimo aggiornamento del testo (da cambiare quando cambia qualcosa) */
-const UPDATED = "2026-11-26";
+const UPDATED = "2026-12-16";
 
 /** Il contatto: l'email se c'è, altrimenti un avviso */
 function Contact() {
@@ -65,7 +65,7 @@ export function Privacy() {
           <ul>
             <li><b>Account</b>: email e password. La password non la vediamo mai: è conservata cifrata da Supabase.</li>
             <li><b>I tuoi progressi</b>: titoli visti, episodi, voti, lista «Da vedere» e il profilo (nome, avatar, frase, personaggio e titolo preferiti, preferenze di visione).</li>
-            <li><b>Community</b>: il tuo @tag, le amicizie, le persone che blocchi e le segnalazioni che invii.</li>
+            <li><b>Community</b>: il tuo @tag, le amicizie, le persone che blocchi, i commenti e le risposte che scrivi sui titoli, i «mi piace» che metti e le segnalazioni che invii (per un commento segnalato conserviamo anche una copia del testo).</li>
           </ul>
           <p>Non raccogliamo dati di pagamento, posizione, contatti o altro. Non ci sono statistiche di visita, pubblicità o profilazione.</p>
 
@@ -75,6 +75,7 @@ export function Privacy() {
           <h2>Chi vede cosa</h2>
           <ul>
             <li><b>Tutti gli utenti registrati</b> vedono il tuo @tag, il nome e l'avatar (servono per la ricerca amici), solo se hai scelto un @tag.</li>
+            <li><b>Commenti</b>: se scrivi un commento su un titolo, tutti gli utenti registrati (tranne chi hai bloccato) vedono il commento, le tue risposte, il tuo @tag, nome e avatar, e il tuo voto a Gemme <b>su quel titolo</b> (solo quello: gli altri voti restano visibili solo agli amici). Vedono anche quanti «mi piace» ha un commento. Puoi modificare o cancellare i tuoi commenti quando vuoi.</li>
             <li><b>I tuoi amici</b> (solo dopo che avete accettato entrambi) vedono in sola lettura i tuoi visti, voti, la serie che stai guardando, la frase e i preferiti.</li>
             <li>La tua email non la vede nessun altro utente.</li>
           </ul>
@@ -99,7 +100,7 @@ export function Privacy() {
           <h2>Condizioni d'uso</h2>
           <ul>
             <li>Per creare un account devi avere almeno <b>{MIN_AGE} anni</b>.</li>
-            <li>Niente @tag, nomi o frasi offensivi, discriminatori, volgari o che imitano un'altra persona. Puoi <b>bloccare</b> e <b>segnalare</b> chiunque dalla sua pagina; gli account che non rispettano queste regole possono essere eliminati.</li>
+            <li>Niente @tag, nomi, frasi o commenti offensivi, discriminatori, volgari, di spam o che imitano un'altra persona. Puoi <b>bloccare</b> e <b>segnalare</b> chiunque dalla sua pagina, e segnalare ogni commento; i commenti e gli account che non rispettano queste regole possono essere cancellati.</li>
             <li>Il servizio è offerto così com'è, senza garanzie: può cambiare o chiudere. Ti consigliamo di scaricare ogni tanto il Backup.</li>
           </ul>
 
@@ -116,7 +117,7 @@ export function Privacy() {
           <ul>
             <li><b>Account</b>: email and password. We never see your password: Supabase stores it encrypted.</li>
             <li><b>Your progress</b>: titles watched, episodes, ratings, watchlist and profile (name, avatar, tagline, favourite character and title, viewing preferences).</li>
-            <li><b>Community</b>: your @tag, friendships, the people you block and the reports you send.</li>
+            <li><b>Community</b>: your @tag, friendships, the people you block, the comments and replies you write on titles, the likes you give and the reports you send (for a reported comment we also keep a copy of its text).</li>
           </ul>
           <p>We don't collect payment details, location, contacts or anything else. There are no visit analytics, ads or profiling.</p>
 
@@ -126,6 +127,7 @@ export function Privacy() {
           <h2>Who sees what</h2>
           <ul>
             <li><b>All registered users</b> see your @tag, name and avatar (needed for the friend search), only if you picked an @tag.</li>
+            <li><b>Comments</b>: if you comment on a title, all registered users (except people you blocked) see the comment, your replies, your @tag, name and avatar, and your Gem rating <b>for that title</b> (only that one: your other ratings stay visible to friends only). They also see how many likes a comment has. You can edit or delete your comments at any time.</li>
             <li><b>Your friends</b> (only once you have both accepted) see, read-only, your watched titles, ratings, the series you're watching, your tagline and favourites.</li>
             <li>No other user sees your email.</li>
           </ul>
@@ -150,7 +152,7 @@ export function Privacy() {
           <h2>Terms of use</h2>
           <ul>
             <li>You must be at least <b>{MIN_AGE} years old</b> to create an account.</li>
-            <li>No offensive, discriminatory or vulgar @tags, names or taglines, and no impersonating others. You can <b>block</b> and <b>report</b> anyone from their page; accounts that break these rules may be deleted.</li>
+            <li>No offensive, discriminatory, vulgar or spam @tags, names, taglines or comments, and no impersonating others. You can <b>block</b> and <b>report</b> anyone from their page, and report any comment; comments and accounts that break these rules may be deleted.</li>
             <li>The service is provided as is, without warranties: it may change or close. We suggest downloading a Backup now and then.</li>
           </ul>
 
