@@ -40,7 +40,14 @@ const TIMELINE = [
   "ffh", "eternals", "nwh", "dsmom", "hawkeye", "moonknight", "wf", "echo", "shehulk", "msmarvel",
   "lat", "ironheart", "wbn", "holiday", "quantumania", "gotg3", "si", "marvels", "loki2", "whatif2",
   "dpw", "agatha", "whatif3", "ddba1", "bnw", "thunderbolts", "ff", "wonderman", "ddba2", "punolk",
+  // Brand New Day non è ancora nella timeline di marvel.com: messo nell'ordine
+  // di uscita (luglio 2026) per scelta dell'utente (16/12/2026), prima di Doomsday.
+  "bnd",
   "visionquest",
+  // Doomsday non è ancora nella timeline di marvel.com: in fondo per scelta
+  // dell'utente (16/12/2026), perché è ambientato 14 mesi dopo Thunderbolts*
+  // (it.wikipedia) ed è l'ultimo titolo uscito.
+  "doomsday",
 ];
 
 // Ordine cronologico degli universi fuori MCU (scelto dall'utente il 30/11/2026).
