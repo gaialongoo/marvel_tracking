@@ -128,7 +128,12 @@ create unique index if not exists friendships_pair
 alter table public.friendships enable row level security;
 
 revoke all on public.friendships from anon, authenticated;
-grant select, insert, update, delete on public.friendships to authenticated;
+grant select, insert, delete on public.friendships to authenticated;
+-- Si può cambiare solo lo stato (accettare la richiesta), non chi l'ha mandata
+-- o ricevuta: altrimenti chi riceve una richiesta potrebbe mettere un'altra
+-- persona come mittente e diventare suo "amico" senza consenso (vedendone i dati)
+revoke update on public.friendships from authenticated;
+grant update (status) on public.friendships to authenticated;
 
 drop policy if exists "vedo le mie amicizie"     on public.friendships;
 drop policy if exists "chiedo l'amicizia"        on public.friendships;
